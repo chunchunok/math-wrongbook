@@ -1,0 +1,3254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>错题通 · 上海初中数学错题集</title>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<style>
+  :root {
+    --primary: #4F6EF7;
+    --primary-light: #EEF1FE;
+    --primary-dark: #3A56D4;
+    --accent: #FF6B6B;
+    --accent-light: #FFF0F0;
+    --success: #2ECC71;
+    --success-light: #EAFAF1;
+    --warning: #F39C12;
+    --warning-light: #FEF5E7;
+    --gray-50: #F8F9FA;
+    --gray-100: #F1F3F5;
+    --gray-200: #E9ECEF;
+    --gray-300: #DEE2E6;
+    --gray-400: #CED4DA;
+    --gray-500: #ADB5BD;
+    --gray-600: #868E96;
+    --gray-700: #495057;
+    --gray-800: #343A40;
+    --gray-900: #212529;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Helvetica Neue", sans-serif;
+    background: var(--gray-50);
+    color: var(--gray-800);
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .app-container {
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: var(--gray-50);
+    position: relative;
+    padding-bottom: 80px;
+  }
+
+  /* Header */
+  .app-header {
+    background: linear-gradient(135deg, #4F6EF7 0%, #7B93FA 100%);
+    padding: 20px 20px 24px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+  .app-header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 0; right: 0;
+    height: 40px;
+    background: var(--gray-50);
+    border-radius: 50% 50% 0 0;
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .app-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .app-logo-icon {
+    width: 32px; height: 32px;
+    background: rgba(255,255,255,0.2);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .app-logo-text {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+  .header-actions {
+    display: flex; gap: 8px;
+  }
+  .header-btn {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.2s;
+  }
+  .header-btn:hover { background: rgba(255,255,255,0.3); }
+
+  /* Stats Row */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .stat-item {
+    text-align: center;
+    background: rgba(255,255,255,0.15);
+    border-radius: var(--radius-md);
+    padding: 10px 4px;
+  }
+  .stat-number {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .stat-label {
+    font-size: 11px;
+    opacity: 0.85;
+    margin-top: 2px;
+  }
+
+  /* Tab Navigation */
+  .tab-nav {
+    display: flex;
+    background: white;
+    padding: 0 16px;
+    border-bottom: 0.5px solid var(--gray-200);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+  }
+  .tab-item {
+    flex: 1;
+    text-align: center;
+    padding: 14px 0 12px;
+    font-size: 14px;
+    color: var(--gray-500);
+    cursor: pointer;
+    position: relative;
+    transition: color 0.2s;
+    border: none;
+    background: none;
+    font-family: inherit;
+  }
+  .tab-item.active {
+    color: var(--primary);
+    font-weight: 600;
+  }
+  .tab-item.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 24px;
+    height: 3px;
+    background: var(--primary);
+    border-radius: 2px;
+  }
+
+  /* Tab Content */
+  .tab-content {
+    display: none;
+    padding: 16px;
+    animation: fadeIn 0.3s ease;
+  }
+  .tab-content.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Filter Bar */
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+  .filter-bar::-webkit-scrollbar { display: none; }
+  .filter-chip {
+    flex-shrink: 0;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    border: 1px solid var(--gray-300);
+    background: white;
+    color: var(--gray-700);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-chip.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+  .filter-chip:hover:not(.active) {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  /* Wrong Question Card */
+  .question-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-sm);
+    border: 0.5px solid var(--gray-200);
+    transition: all 0.2s;
+    cursor: pointer;
+    position: relative;
+  }
+  .question-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+  }
+  /* P5: overdue tag */
+  .question-card.overdue {
+    border-left: 3px solid var(--accent);
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+  .card-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .tag {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .tag-chapter {
+    background: var(--primary-light);
+    color: var(--primary);
+  }
+  .tag-difficulty-easy {
+    background: var(--success-light);
+    color: var(--success);
+  }
+  .tag-difficulty-medium {
+    background: var(--warning-light);
+    color: var(--warning);
+  }
+  .tag-difficulty-hard {
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+  .tag-type {
+    background: #F3E8FF;
+    color: #8B5CF6;
+  }
+  .tag-overdue {
+    background: var(--accent-light);
+    color: var(--accent);
+    animation: pulse-tag 2s infinite;
+  }
+  @keyframes pulse-tag {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+  .card-date {
+    font-size: 11px;
+    color: var(--gray-500);
+    flex-shrink: 0;
+    margin-left: 8px;
+  }
+  .card-question {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--gray-800);
+    margin-bottom: 12px;
+    white-space: pre-line;
+  }
+  .card-answer-section {
+    border-top: 1px dashed var(--gray-200);
+    padding-top: 12px;
+  }
+  .answer-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--primary);
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-family: inherit;
+    padding: 4px 0;
+  }
+  .answer-toggle:hover { text-decoration: underline; }
+  .answer-content {
+    display: none;
+    margin-top: 8px;
+    padding: 10px 12px;
+    background: var(--success-light);
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--gray-700);
+    white-space: pre-line;
+  }
+  .answer-content.show { display: block; }
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+  }
+  .review-status {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--gray-500);
+  }
+  .review-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+  }
+  .review-dot.pending { background: var(--accent); }
+  .review-dot.reviewing { background: var(--warning); }
+  .review-dot.mastered { background: var(--success); }
+  /* P0: Ebbinghaus dots */
+  .ebbinghaus-dots {
+    display: flex;
+    gap: 3px;
+    margin-left: 6px;
+  }
+  .eb-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--gray-300);
+  }
+  .eb-dot.done {
+    background: var(--success);
+  }
+  .eb-dot.current {
+    background: var(--primary);
+    box-shadow: 0 0 0 2px rgba(79,110,247,0.3);
+  }
+  .card-actions {
+    display: flex;
+    gap: 4px;
+  }
+  .card-action-btn {
+    background: none;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    padding: 4px 10px;
+    font-size: 12px;
+    color: var(--gray-600);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .card-action-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .card-action-btn.delete:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Add Form */
+  .form-section {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 20px 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+  .form-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .form-group {
+    margin-bottom: 16px;
+  }
+  .form-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-700);
+    margin-bottom: 6px;
+    display: block;
+  }
+  .form-input,
+  .form-select,
+  .form-textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color 0.2s;
+    background: white;
+    color: var(--gray-800);
+  }
+  .form-input:focus,
+  .form-select:focus,
+  .form-textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79,110,247,0.1);
+  }
+  .form-textarea {
+    min-height: 80px;
+    resize: vertical;
+    line-height: 1.6;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .form-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .form-chip {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    border: 1px solid var(--gray-300);
+    background: white;
+    color: var(--gray-700);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .form-chip.selected {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+  .btn-primary {
+    width: 100%;
+    padding: 12px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-family: inherit;
+  }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-primary:active { transform: scale(0.98); }
+  .btn-secondary {
+    width: 100%;
+    padding: 10px;
+    background: none;
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius-md);
+    margin-top: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--gray-600);
+    font-size: 14px;
+  }
+
+  /* Analysis Charts */
+  .chart-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+  .chart-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .bar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .bar-label {
+    width: 80px;
+    font-size: 12px;
+    color: var(--gray-700);
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .bar-track {
+    flex: 1;
+    height: 20px;
+    background: var(--gray-100);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 1s ease;
+    position: relative;
+  }
+  .bar-value {
+    font-size: 12px;
+    color: var(--gray-600);
+    width: 32px;
+    text-align: left;
+    flex-shrink: 0;
+  }
+
+  /* Donut Chart */
+  .donut-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 8px 0;
+  }
+  .donut-svg {
+    width: 140px;
+    height: 140px;
+  }
+  .donut-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* Review Section */
+  .review-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+  }
+  .review-progress-ring {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 16px;
+    position: relative;
+  }
+  .review-progress-ring svg {
+    transform: rotate(-90deg);
+  }
+  .review-progress-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .review-progress-label {
+    font-size: 11px;
+    color: var(--gray-500);
+  }
+  .review-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .review-stat {
+    text-align: center;
+    padding: 12px 8px;
+    background: var(--gray-50);
+    border-radius: var(--radius-md);
+  }
+  .review-stat-num {
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .review-stat-label {
+    font-size: 11px;
+    color: var(--gray-500);
+    margin-top: 2px;
+  }
+
+  /* Review Queue */
+  .review-queue-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .review-queue-item:hover {
+    box-shadow: var(--shadow-md);
+  }
+  .review-queue-icon {
+    width: 40px; height: 40px;
+    border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .review-queue-info { flex: 1; }
+  .review-queue-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-800);
+  }
+  .review-queue-sub {
+    font-size: 11px;
+    color: var(--gray-500);
+    margin-top: 2px;
+  }
+  .review-queue-arrow {
+    color: var(--gray-400);
+    font-size: 16px;
+  }
+
+  /* Bottom Nav */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    background: white;
+    border-top: 0.5px solid var(--gray-200);
+    display: flex;
+    z-index: 200;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+  }
+  .nav-item {
+    flex: 1;
+    text-align: center;
+    padding: 8px 0;
+    cursor: pointer;
+    transition: color 0.2s;
+    border: none;
+    background: none;
+    font-family: inherit;
+    position: relative;
+  }
+  .nav-item.active { color: var(--primary); }
+  .nav-item:not(.active) { color: var(--gray-400); }
+  .nav-icon { font-size: 20px; line-height: 1; }
+  .nav-label { font-size: 10px; margin-top: 3px; }
+  /* P5: review badge on nav */
+  .nav-badge {
+    position: absolute;
+    top: 4px;
+    right: calc(50% - 18px);
+    min-width: 16px;
+    height: 16px;
+    background: var(--accent);
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    line-height: 1;
+  }
+  .nav-badge:empty { display: none; }
+
+  /* Add FAB */
+  .fab {
+    position: fixed;
+    bottom: 88px;
+    right: calc(50% - 220px);
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    border: none;
+    font-size: 24px;
+    box-shadow: var(--shadow-lg);
+    cursor: pointer;
+    z-index: 150;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  .fab:hover {
+    background: var(--primary-dark);
+    transform: scale(1.05);
+  }
+  .fab:active { transform: scale(0.95); }
+
+  /* Modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 300;
+    justify-content: center;
+    align-items: flex-end;
+  }
+  .modal-overlay.show {
+    display: flex;
+  }
+  .modal-content {
+    background: white;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    width: 100%;
+    max-width: 480px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 24px 20px;
+    animation: slideUp 0.3s ease;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+  .modal-handle {
+    width: 36px;
+    height: 4px;
+    background: var(--gray-300);
+    border-radius: 2px;
+    margin: 0 auto 16px;
+  }
+  .modal-title {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0,0,0,0.75);
+    color: white;
+    padding: 12px 24px;
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    z-index: 999;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+
+  /* Empty State */
+  .empty-state {
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--gray-500);
+  }
+  .empty-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+    opacity: 0.4;
+  }
+  .empty-text {
+    font-size: 15px;
+    margin-bottom: 4px;
+    color: var(--gray-600);
+  }
+  .empty-sub {
+    font-size: 13px;
+    color: var(--gray-400);
+  }
+
+  /* Search */
+  .search-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 4px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--gray-200);
+  }
+  .search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    background: transparent;
+  }
+  .search-btn {
+    padding: 8px 16px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  /* Detail Modal */
+  .detail-section {
+    margin-bottom: 16px;
+  }
+  .detail-label {
+    font-size: 12px;
+    color: var(--gray-500);
+    margin-bottom: 4px;
+  }
+  .detail-value {
+    font-size: 14px;
+    color: var(--gray-800);
+    line-height: 1.7;
+    white-space: pre-line;
+  }
+  .detail-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  /* Mastery indicator */
+  .mastery-selector {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .mastery-btn {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius-md);
+    background: white;
+    cursor: pointer;
+    text-align: center;
+    font-size: 12px;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+  .mastery-btn:hover { border-color: var(--primary); }
+  .mastery-btn.active-pending { background: var(--accent-light); border-color: var(--accent); color: var(--accent); }
+  .mastery-btn.active-reviewing { background: var(--warning-light); border-color: var(--warning); color: var(--warning); }
+  .mastery-btn.active-mastered { background: var(--success-light); border-color: var(--success); color: var(--success); }
+
+  /* Weekly heatmap */
+  .heatmap-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-top: 12px;
+  }
+  .heatmap-cell {
+    aspect-ratio: 1;
+    border-radius: 4px;
+    background: var(--gray-100);
+  }
+  .heatmap-labels {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-top: 4px;
+  }
+  .heatmap-label {
+    text-align: center;
+    font-size: 10px;
+    color: var(--gray-500);
+  }
+
+  /* ========== P1: OCR & Handwriting Removal ========== */
+  .ocr-section {
+    margin-bottom: 16px;
+  }
+  .ocr-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .ocr-toggle-label {
+    font-size: 13px;
+    color: var(--gray-700);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .toggle-switch {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    background: var(--gray-300);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  .toggle-switch.active {
+    background: var(--primary);
+  }
+  .toggle-switch::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.3s;
+  }
+  .toggle-switch.active::after {
+    transform: translateX(20px);
+  }
+  .ocr-preview {
+    position: relative;
+    margin-top: 8px;
+    border: 1px dashed var(--gray-300);
+    border-radius: var(--radius-md);
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gray-400);
+    font-size: 13px;
+    overflow: hidden;
+  }
+  .ocr-preview img,
+  .ocr-preview canvas {
+    max-width: 100%;
+    border-radius: var(--radius-md);
+  }
+  .ocr-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .ocr-btn {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius-md);
+    background: white;
+    cursor: pointer;
+    font-size: 12px;
+    font-family: inherit;
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .ocr-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+  /* ========== P2: Reminder Card ========== */
+  .reminder-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .reminder-icon {
+    width: 40px; height: 40px;
+    background: var(--warning-light);
+    border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .reminder-info { flex: 1; }
+  .reminder-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-800);
+  }
+  .reminder-sub {
+    font-size: 11px;
+    color: var(--gray-500);
+    margin-top: 2px;
+  }
+  .reminder-toggle {
+    flex-shrink: 0;
+  }
+
+  /* ========== P3: Question Bank Import ========== */
+  .bank-section {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+  .bank-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .bank-format-hint {
+    font-size: 12px;
+    color: var(--gray-500);
+    background: var(--gray-50);
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
+    margin-bottom: 12px;
+    line-height: 1.6;
+    font-family: monospace;
+    white-space: pre-wrap;
+  }
+
+  /* ========== P4: Sync & Share ========== */
+  .sync-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .sync-icon {
+    width: 40px; height: 40px;
+    background: var(--primary-light);
+    border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .sync-info { flex: 1; }
+  .sync-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-800);
+  }
+  .sync-sub {
+    font-size: 11px;
+    color: var(--gray-500);
+    margin-top: 2px;
+  }
+  .sync-btn {
+    padding: 6px 14px;
+    border: 1px solid var(--primary);
+    border-radius: 20px;
+    background: white;
+    color: var(--primary);
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+  .sync-btn:hover {
+    background: var(--primary);
+    color: white;
+  }
+
+  /* Share modal */
+  .share-textarea {
+    width: 100%;
+    min-height: 80px;
+    padding: 10px 12px;
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius-md);
+    font-size: 12px;
+    font-family: monospace;
+    resize: vertical;
+    background: var(--gray-50);
+    color: var(--gray-800);
+  }
+  .share-textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  /* ========== P5: Review Session Overlay ========== */
+  .review-session-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--gray-50);
+    z-index: 400;
+    overflow-y: auto;
+  }
+  .review-session-overlay.show {
+    display: block;
+  }
+  .session-header {
+    background: linear-gradient(135deg, #4F6EF7 0%, #7B93FA 100%);
+    padding: 16px 20px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .session-progress-bar {
+    height: 4px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 2px;
+    margin-top: 12px;
+    overflow: hidden;
+  }
+  .session-progress-fill {
+    height: 100%;
+    background: white;
+    border-radius: 2px;
+    transition: width 0.5s ease;
+  }
+  .session-body {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 20px 16px;
+  }
+  .session-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 16px;
+  }
+  .session-question-text {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--gray-800);
+    margin-bottom: 20px;
+    white-space: pre-line;
+  }
+  .session-reveal-btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px dashed var(--primary);
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    cursor: pointer;
+    font-family: inherit;
+    margin-bottom: 16px;
+  }
+  .session-answer-box {
+    display: none;
+    background: var(--success-light);
+    padding: 16px;
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--gray-700);
+    margin-bottom: 16px;
+    white-space: pre-line;
+  }
+  .session-answer-box.show { display: block; }
+  .session-judge-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .judge-btn {
+    padding: 14px;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+  .judge-btn:active { transform: scale(0.96); }
+  .judge-remember {
+    background: var(--success);
+    color: white;
+  }
+  .judge-remember:hover { background: #27ae60; }
+  .judge-forgot {
+    background: var(--accent);
+    color: white;
+  }
+  .judge-forgot:hover { background: #e74c3c; }
+  .session-complete {
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .session-complete-icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+  }
+  .session-complete-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gray-800);
+    margin-bottom: 8px;
+  }
+  .session-complete-sub {
+    font-size: 14px;
+    color: var(--gray-500);
+    margin-bottom: 24px;
+  }
+  .session-exit-btn {
+    padding: 12px 32px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 15px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  @media (max-width: 480px) {
+    .fab { right: 20px; }
+  }
+
+  /* ========== Print Module ========== */
+  .print-config-group {
+    margin-bottom: 16px;
+  }
+  .print-config-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-700);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .print-check-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .print-check-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--gray-700);
+    cursor: pointer;
+    padding: 4px 0;
+  }
+  .print-check-item input[type="checkbox"] {
+    accent-color: var(--primary);
+    width: 16px;
+    height: 16px;
+  }
+  .print-chapter-list {
+    max-height: 160px;
+    overflow-y: auto;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    padding: 8px;
+  }
+  .print-preview-info {
+    font-size: 12px;
+    color: var(--gray-500);
+    background: var(--gray-50);
+    padding: 8px 12px;
+    border-radius: var(--radius-md);
+    margin-top: 8px;
+  }
+
+  /* Print styles */
+  @media print {
+    body { background: white !important; }
+    .app-header, .bottom-nav, .fab, .tab-nav,
+    .search-bar, .filter-bar, .modal-overlay,
+    .review-session-overlay, .toast,
+    .card-actions, .answer-toggle, .no-print { display: none !important; }
+    .app-container {
+      max-width: 100% !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    .tab-content { display: block !important; padding: 0 !important; }
+    .question-card {
+      break-inside: avoid;
+      box-shadow: none !important;
+      border: 1px solid #ddd !important;
+      margin-bottom: 12px !important;
+      page-break-inside: avoid;
+    }
+    .answer-content { display: block !important; }
+    .answer-content.print-blank {
+      display: block !important;
+      background: white !important;
+      border: 1px dashed #ccc !important;
+      min-height: 80px !important;
+      color: transparent !important;
+    }
+    .print-header {
+      display: block !important;
+      text-align: center;
+      padding: 20px 0;
+      border-bottom: 2px solid #333;
+      margin-bottom: 20px;
+    }
+    .print-header h1 { font-size: 22px; margin-bottom: 4px; }
+    .print-header p { font-size: 12px; color: #666; }
+    .print-footer {
+      display: block !important;
+      text-align: center;
+      font-size: 11px;
+      color: #999;
+      padding-top: 12px;
+      border-top: 1px solid #ddd;
+      margin-top: 20px;
+    }
+  }
+
+  /* ========== Extend Bank ========== */
+  .extend-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--primary-light);
+  }
+  .extend-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .extend-card-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--gray-800);
+  }
+  .extend-batch-btn {
+    padding: 4px 12px;
+    border: 1px solid var(--primary);
+    border-radius: 20px;
+    background: white;
+    color: var(--primary);
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+  .extend-batch-btn:hover {
+    background: var(--primary);
+    color: white;
+  }
+  .extend-item {
+    padding: 10px 12px;
+    background: var(--gray-50);
+    border-radius: var(--radius-md);
+    margin-bottom: 8px;
+  }
+  .extend-item-q {
+    font-size: 13px;
+    color: var(--gray-800);
+    line-height: 1.6;
+    margin-bottom: 6px;
+    white-space: pre-line;
+  }
+  .extend-item-a {
+    font-size: 12px;
+    color: var(--gray-600);
+    line-height: 1.5;
+    display: none;
+    white-space: pre-line;
+    background: var(--success-light);
+    padding: 8px;
+    border-radius: 6px;
+    margin-top: 4px;
+  }
+  .extend-item-a.show { display: block; }
+  .extend-item-toggle {
+    font-size: 12px;
+    color: var(--primary);
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-family: inherit;
+    padding: 2px 0;
+  }
+  .extend-add-btn {
+    padding: 6px 14px;
+    border: 1px solid var(--success);
+    border-radius: var(--radius-sm);
+    background: white;
+    color: var(--success);
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+    margin-top: 6px;
+  }
+  .extend-add-btn:hover {
+    background: var(--success);
+    color: white;
+  }
+</style>
+</head>
+<body>
+
+<div class="app-container" id="app">
+  <!-- Header -->
+  <div class="app-header">
+    <div class="header-top">
+      <div class="app-logo">
+        <div class="app-logo-icon">📐</div>
+        <div class="app-logo-text">错题通</div>
+      </div>
+      <div class="header-actions">
+        <button class="header-btn" onclick="openPrintModal()" title="打印错题">🖨️</button>
+        <button class="header-btn" onclick="exportData()" title="导出数据">📤</button>
+        <button class="header-btn" onclick="importDataPrompt()" title="导入数据">📥</button>
+      </div>
+    </div>
+    <div class="stats-row" id="headerStats">
+      <div class="stat-item">
+        <div class="stat-number" id="totalCount">0</div>
+        <div class="stat-label">错题总数</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" id="pendingCount">0</div>
+        <div class="stat-label">待复习</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" id="masteredCount">0</div>
+        <div class="stat-label">已掌握</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" id="todayCount">0</div>
+        <div class="stat-label">今日新增</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Area -->
+  <div class="tab-content active" id="tab-list">
+    <div class="search-bar">
+      <input class="search-input" id="searchInput" placeholder="搜索题目关键词..." oninput="filterQuestions()">
+      <button class="search-btn" onclick="filterQuestions()">搜索</button>
+    </div>
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-chip active" data-filter="all" onclick="setFilter(this)">全部</button>
+      <button class="filter-chip" data-filter="pending" onclick="setFilter(this)">待复习</button>
+      <button class="filter-chip" data-filter="reviewing" onclick="setFilter(this)">复习中</button>
+      <button class="filter-chip" data-filter="mastered" onclick="setFilter(this)">已掌握</button>
+      <button class="filter-chip" data-filter="overdue" onclick="setFilter(this)">逾期</button>
+    </div>
+    <div class="filter-bar" id="chapterFilter">
+      <button class="filter-chip active" data-chapter="all" onclick="setChapterFilter(this)">全部章节</button>
+    </div>
+    <div id="questionList"></div>
+  </div>
+
+  <div class="tab-content" id="tab-stats">
+    <div class="chart-card">
+      <div class="chart-title">📊 章节分布</div>
+      <div class="bar-chart" id="chapterChart"></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">🎯 掌握情况</div>
+      <div class="donut-container" id="masteryChart"></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">📝 题型分布</div>
+      <div class="bar-chart" id="typeChart"></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">📅 近4周录入趋势</div>
+      <div class="heatmap-grid" id="heatmap"></div>
+      <div class="heatmap-labels">
+        <div class="heatmap-label">一</div>
+        <div class="heatmap-label">二</div>
+        <div class="heatmap-label">三</div>
+        <div class="heatmap-label">四</div>
+        <div class="heatmap-label">五</div>
+        <div class="heatmap-label">六</div>
+        <div class="heatmap-label">日</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-content" id="tab-review">
+    <!-- P2: Reminder Card -->
+    <div class="reminder-card">
+      <div class="reminder-icon">🔔</div>
+      <div class="reminder-info">
+        <div class="reminder-title">每日复习提醒</div>
+        <div class="reminder-sub" id="reminderStatus">未开启</div>
+      </div>
+      <div class="reminder-toggle">
+        <div class="toggle-switch" id="reminderToggle" onclick="toggleReminder()"></div>
+      </div>
+    </div>
+
+    <!-- P4: Sync Card -->
+    <div class="sync-card">
+      <div class="sync-icon">☁️</div>
+      <div class="sync-info">
+        <div class="sync-title">数据同步</div>
+        <div class="sync-sub" id="syncStatus">上次备份：从未</div>
+      </div>
+      <button class="sync-btn" onclick="openShareModal('sync')">备份</button>
+    </div>
+
+    <div class="review-card">
+      <div class="review-progress-ring">
+        <svg width="120" height="120" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#E9ECEF" stroke-width="10"/>
+          <circle id="progressRing" cx="60" cy="60" r="50" fill="none" stroke="#4F6EF7" stroke-width="10" stroke-linecap="round"
+            stroke-dasharray="314.16" stroke-dashoffset="314.16"/>
+        </svg>
+        <div class="review-progress-text">
+          <span id="masteryPercent">0</span>%
+          <div class="review-progress-label">掌握率</div>
+        </div>
+      </div>
+      <div class="review-stats">
+        <div class="review-stat">
+          <div class="review-stat-num" style="color:var(--accent)" id="rPending">0</div>
+          <div class="review-stat-label">待复习</div>
+        </div>
+        <div class="review-stat">
+          <div class="review-stat-num" style="color:var(--warning)" id="rReviewing">0</div>
+          <div class="review-stat-label">复习中</div>
+        </div>
+        <div class="review-stat">
+          <div class="review-stat-num" style="color:var(--success)" id="rMastered">0</div>
+          <div class="review-stat-label">已掌握</div>
+        </div>
+      </div>
+    </div>
+    <!-- P5: Review Session Button -->
+    <button class="btn-primary" onclick="startReviewSession()" style="margin-bottom:16px" id="startSessionBtn">
+      🚀 开始今日复习
+    </button>
+    <div class="chart-title" style="padding:4px 0">🔔 今日复习队列</div>
+    <div id="reviewQueue"></div>
+  </div>
+
+  <!-- FAB -->
+  <button class="fab" onclick="openAddModal()">＋</button>
+
+  <!-- Bottom Nav -->
+  <div class="bottom-nav">
+    <button class="nav-item active" data-tab="tab-list" onclick="switchTab(this)">
+      <div class="nav-icon">📋</div>
+      <div class="nav-label">错题本</div>
+    </button>
+    <button class="nav-item" data-tab="tab-stats" onclick="switchTab(this)">
+      <div class="nav-icon">📊</div>
+      <div class="nav-label">统计</div>
+    </button>
+    <button class="nav-item" data-tab="tab-review" onclick="switchTab(this)">
+      <div class="nav-icon">🔄</div>
+      <div class="nav-label">复习</div>
+      <span class="nav-badge" id="reviewBadge"></span>
+    </button>
+  </div>
+</div>
+
+<!-- Add/Edit Modal -->
+<div class="modal-overlay" id="addModal">
+  <div class="modal-content">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="modalTitle">录入新错题</div>
+    <div class="form-section" style="box-shadow:none; padding:0; margin:0;">
+
+      <!-- P1: OCR Section -->
+      <div class="ocr-section">
+        <div class="ocr-toggle-row">
+          <span class="ocr-toggle-label">📷 拍照识别题目</span>
+          <div class="toggle-switch" id="ocrToggle" onclick="toggleOcrMode()"></div>
+        </div>
+        <div id="ocrPanel" style="display:none">
+          <div class="ocr-toggle-row">
+            <span class="ocr-toggle-label">✨ 去除手写笔迹</span>
+            <div class="toggle-switch" id="handwritingToggle" onclick="toggleHandwritingRemoval()"></div>
+          </div>
+          <div class="ocr-preview" id="ocrPreview">点击下方按钮拍照或上传图片</div>
+          <div class="ocr-actions">
+            <button class="ocr-btn" onclick="captureImage()">📷 拍照</button>
+            <button class="ocr-btn" onclick="uploadImage()">🖼️ 相册</button>
+            <button class="ocr-btn" onclick="runOcr()">🔍 识别</button>
+          </div>
+          <input type="file" id="ocrFileInput" accept="image/*" style="display:none" onchange="handleOcrFile(event)">
+          <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none" onchange="handleOcrFile(event)">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">题目内容 *</label>
+        <textarea class="form-textarea" id="fQuestion" placeholder="请输入完整题目内容..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">你的错误答案</label>
+        <textarea class="form-textarea" id="fWrongAnswer" placeholder="记录你当时的错误做法..." style="min-height:60px"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">正确解答 *</label>
+        <textarea class="form-textarea" id="fCorrectAnswer" placeholder="记录正确解题步骤..."></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">所属章节 *</label>
+          <select class="form-select" id="fChapter">
+            <option value="">请选择</option>
+            <option value="有理数">有理数</option>
+            <option value="整式加减">整式加减</option>
+            <option value="一元一次方程">一元一次方程</option>
+            <option value="几何初步">几何初步</option>
+            <option value="相交线与平行线">相交线与平行线</option>
+            <option value="实数">实数</option>
+            <option value="二元一次方程组">二元一次方程组</option>
+            <option value="不等式与不等式组">不等式与不等式组</option>
+            <option value="数据的收集与整理">数据的收集与整理</option>
+            <option value="三角形">三角形</option>
+            <option value="全等三角形">全等三角形</option>
+            <option value="轴对称">轴对称</option>
+            <option value="整式乘法与因式分解">整式乘法与因式分解</option>
+            <option value="分式">分式</option>
+            <option value="二次根式">二次根式</option>
+            <option value="勾股定理">勾股定理</option>
+            <option value="四边形">四边形</option>
+            <option value="一次函数">一次函数</option>
+            <option value="反比例函数">反比例函数</option>
+            <option value="二次函数">二次函数</option>
+            <option value="旋转">旋转</option>
+            <option value="圆">圆</option>
+            <option value="概率初步">概率初步</option>
+            <option value="相似三角形">相似三角形</option>
+            <option value="锐角三角函数">锐角三角函数</option>
+            <option value="投影与视图">投影与视图</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">题型 *</label>
+          <select class="form-select" id="fType">
+            <option value="">请选择</option>
+            <option value="选择题">选择题</option>
+            <option value="填空题">填空题</option>
+            <option value="计算题">计算题</option>
+            <option value="证明题">证明题</option>
+            <option value="应用题">应用题</option>
+            <option value="综合题">综合题</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">难度</label>
+        <div class="form-chips" id="difficultyChips">
+          <button class="form-chip" data-val="简单" onclick="selectChip(this)">简单</button>
+          <button class="form-chip" data-val="中等" onclick="selectChip(this)">中等</button>
+          <button class="form-chip" data-val="困难" onclick="selectChip(this)">困难</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">错误原因</label>
+        <div class="form-chips" id="reasonChips">
+          <button class="form-chip" data-val="概念不清" onclick="selectChip(this)">概念不清</button>
+          <button class="form-chip" data-val="计算失误" onclick="selectChip(this)">计算失误</button>
+          <button class="form-chip" data-val="审题不清" onclick="selectChip(this)">审题不清</button>
+          <button class="form-chip" data-val="方法错误" onclick="selectChip(this)">方法错误</button>
+          <button class="form-chip" data-val="粗心大意" onclick="selectChip(this)">粗心大意</button>
+          <button class="form-chip" data-val="知识遗忘" onclick="selectChip(this)">知识遗忘</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">来源</label>
+        <input class="form-input" id="fSource" placeholder="如：期中考试、教材P23、课外练习等">
+      </div>
+      <input type="hidden" id="fEditId" value="">
+      <button class="btn-primary" onclick="saveQuestion()">保存错题</button>
+      <button class="btn-secondary" onclick="closeAddModal()">取消</button>
+    </div>
+  </div>
+</div>
+
+<!-- Detail Modal -->
+<div class="modal-overlay" id="detailModal">
+  <div class="modal-content">
+    <div class="modal-handle"></div>
+    <div class="modal-title">错题详情</div>
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<!-- P3: Bank Import Modal -->
+<div class="modal-overlay" id="bankModal">
+  <div class="modal-content">
+    <div class="modal-handle"></div>
+    <div class="modal-title">📚 导入题库</div>
+    <div class="bank-section" style="box-shadow:none;padding:0">
+      <div class="bank-title">JSON格式说明</div>
+      <div class="bank-format-hint">{
+  "章节名": [
+    {"q":"题目","a":"答案","type":"题型","diff":"难度"}
+  ]
+}</div>
+      <div class="form-group">
+        <label class="form-label">粘贴JSON数据</label>
+        <textarea class="form-textarea" id="bankJsonInput" placeholder='粘贴题库JSON数据...' style="min-height:120px;font-family:monospace;font-size:12px"></textarea>
+      </div>
+      <button class="btn-primary" onclick="importBank()">导入题库</button>
+      <button class="btn-secondary" onclick="closeBankModal()">取消</button>
+    </div>
+  </div>
+</div>
+
+<!-- P4: Share Modal -->
+<div class="modal-overlay" id="shareModal">
+  <div class="modal-content">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="shareModalTitle">☁️ 数据同步</div>
+    <div id="shareContent"></div>
+  </div>
+</div>
+
+<!-- Print Modal -->
+<div class="modal-overlay" id="printModal">
+  <div class="modal-content">
+    <div class="modal-handle"></div>
+    <div class="modal-title">🖨️ 打印错题</div>
+    <div class="print-config-group">
+      <label class="print-config-label">选择章节</label>
+      <div class="print-chapter-list" id="printChapterList"></div>
+    </div>
+    <div class="print-config-group">
+      <label class="print-config-label">打印内容</label>
+      <div class="print-check-list">
+        <label class="print-check-item"><input type="checkbox" id="printQuestion" checked> 题目</label>
+        <label class="print-check-item"><input type="checkbox" id="printWrongAns"> 错误答案</label>
+        <label class="print-check-item"><input type="checkbox" id="printCorrectAns" checked> 正确解答</label>
+        <label class="print-check-item"><input type="checkbox" id="printTags" checked> 标签信息</label>
+        <label class="print-check-item"><input type="checkbox" id="printBlank"> 空白答案区</label>
+      </div>
+    </div>
+    <div class="print-preview-info" id="printPreviewInfo">将打印 0 道错题</div>
+    <button class="btn-primary" style="margin-top:16px" onclick="executePrint()">开始打印</button>
+    <button class="btn-secondary" onclick="closePrintModal()">取消</button>
+  </div>
+</div>
+
+<!-- Extend Bank Modal -->
+<div class="modal-overlay" id="extendModal">
+  <div class="modal-content">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="extendModalTitle">📚 同类题练习</div>
+    <div id="extendContent"></div>
+  </div>
+</div>
+
+<!-- P5: Review Session Overlay -->
+<div class="review-session-overlay" id="reviewSessionOverlay">
+  <div class="session-header">
+    <div>
+      <div style="font-size:16px;font-weight:600">复习模式</div>
+      <div style="font-size:12px;opacity:0.8;margin-top:2px" id="sessionProgress">0 / 0</div>
+    </div>
+    <button style="background:rgba(255,255,255,0.2);border:none;color:white;padding:6px 14px;border-radius:20px;font-size:13px;cursor:pointer;font-family:inherit" onclick="exitReviewSession()">退出</button>
+  </div>
+  <div class="session-progress-bar">
+    <div class="session-progress-fill" id="sessionProgressBar" style="width:0%"></div>
+  </div>
+  <div class="session-body" id="sessionBody"></div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ====== Data Layer ======
+const STORAGE_KEY = 'sh_math_wrongbook';
+const REMINDER_KEY = 'sh_math_reminder';
+const BANK_KEY = 'sh_math_custom_bank';
+const BACKUP_KEY = 'sh_math_last_backup';
+const CHAPTERS = ['有理数','整式加减','一元一次方程','几何初步','相交线与平行线','实数','二元一次方程组','不等式与不等式组','数据的收集与整理','三角形','全等三角形','轴对称','整式乘法与因式分解','分式','二次根式','勾股定理','四边形','一次函数','反比例函数','二次函数','旋转','圆','概率初步','相似三角形','锐角三角函数','投影与视图'];
+const TYPES = ['选择题','填空题','计算题','证明题','应用题','综合题'];
+const DIFFICULTIES = ['简单','中等','困难'];
+const REASONS = ['概念不清','计算失误','审题不清','方法错误','粗心大意','知识遗忘'];
+const STATUSES = ['pending','reviewing','mastered'];
+const STATUS_LABELS = { pending:'待复习', reviewing:'复习中', mastered:'已掌握' };
+const COLORS = ['#4F6EF7','#FF6B6B','#2ECC71','#F39C12','#8B5CF6','#06B6D4','#EC4899','#10B981'];
+
+// P0: Ebbinghaus spaced repetition intervals (days)
+const EBBINGHAUS_INTERVALS = [1, 2, 4, 7, 15, 30]; // stages 0-5; stage 6 = mastered
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : getDefaultData();
+  } catch(e) { return getDefaultData(); }
+}
+
+function getDefaultData() {
+  const now = new Date();
+  const today = now.toISOString().split('T')[0];
+  const daysAgo = (d) => {
+    const dt = new Date(now);
+    dt.setDate(dt.getDate() - d);
+    return dt.toISOString().split('T')[0];
+  };
+  const futureDate = (d) => {
+    const dt = new Date(now);
+    dt.setDate(dt.getDate() + d);
+    return dt.toISOString().split('T')[0];
+  };
+  return [
+    { id:1, question:'已知 a = -2，b = 3，求 a² - 2ab + b² 的值。\n小明求得结果为 -5，请问小明的计算过程哪里出错了？', wrongAnswer:'a²-2ab+b² = (-2)²-2×(-2)×3+3² = 4-12+9 = 1 → 错把 -2×(-2)×3 算成 -12', correctAnswer:'a²-2ab+b² = (-2)²-2×(-2)×3+3²\n= 4+12+9\n= 25\n注意：-2×(-2)×3 = 12，不是 -12', chapter:'有理数', type:'计算题', difficulty:'中等', reason:'计算失误', source:'单元测验', status:'pending', date:daysAgo(0), reviewCount:0, reviewStage:0, nextReview:futureDate(1), lastReviewDate:null },
+    { id:2, question:'若 ∠A 的补角是 ∠A 的余角的 3 倍，求 ∠A 的度数。', wrongAnswer:'设 ∠A = x，补角 = 90°-x，余角 = 180°-x\n90°-x = 3(180°-x)，解得 x = 225°', correctAnswer:'设 ∠A = x°\n补角 = 180°-x，余角 = 90°-x\n由题意：180°-x = 3(90°-x)\n180°-x = 270°-3x\n2x = 90°\nx = 45°\n∴ ∠A = 45°', chapter:'几何初步', type:'应用题', difficulty:'中等', reason:'概念不清', source:'期中考试', status:'reviewing', date:daysAgo(2), reviewCount:1, reviewStage:1, nextReview:futureDate(2), lastReviewDate:daysAgo(0) },
+    { id:3, question:'解方程组：\n2x + 3y = 12\n3x - 2y = 5', wrongAnswer:'由①得 x = (12-3y)/2\n代入②得 3(12-3y)/2 - 2y = 5\n36-9y-4y = 5 → 忘了乘2', correctAnswer:'由①得 x = (12-3y)/2\n代入②：3×(12-3y)/2 - 2y = 5\n两边乘2：3(12-3y) - 4y = 10\n36-9y-4y = 10\n-13y = -26\ny = 2\n代回：x = (12-6)/2 = 3\n∴ x=3, y=2', chapter:'二元一次方程组', type:'计算题', difficulty:'困难', reason:'计算失误', source:'月考', status:'pending', date:daysAgo(1), reviewCount:0, reviewStage:0, nextReview:daysAgo(0), lastReviewDate:null },
+    { id:4, question:'已知一次函数 y = kx + b 的图象经过点 A(2,1) 和点 B(-1,-5)，求该一次函数的解析式。', wrongAnswer:'代入 A：1 = 2k + b\n代入 B：-5 = -k + b\n①-②：6 = 3k → k=2, b=-3 → 但算错了 b', correctAnswer:'代入 A(2,1)：1 = 2k + b ...①\n代入 B(-1,-5)：-5 = -k + b ...②\n①-②：1-(-5) = 2k-(-k)\n6 = 3k，k = 2\n代入①：1 = 4+b，b = -3\n∴ y = 2x - 3\n验证：B(-1,-5) → y = 2×(-1)-3 = -5 ✓', chapter:'一次函数', type:'计算题', difficulty:'中等', reason:'粗心大意', source:'同步练习', status:'mastered', date:daysAgo(5), reviewCount:3, reviewStage:6, nextReview:null, lastReviewDate:daysAgo(1) },
+    { id:5, question:'在 Rt△ABC 中，∠C = 90°，AC = 6，BC = 8，求 AB 的长及 sinA 的值。', wrongAnswer:'AB² = AC² + BC² = 36+64 = 100 → AB = 10 ✓\nsinA = BC/AB = 8/10 = 4/5 → 错！把 sinA 和 cosA 搞混了', correctAnswer:'由勾股定理：AB = √(AC²+BC²) = √(36+64) = √100 = 10\nsinA = 对边/斜边 = BC/AB = 8/10 = 4/5\ncosA = 邻边/斜边 = AC/AB = 6/10 = 3/5\n注意：sinA = BC/AB 是对的，但题目实际求的是 cosA 时容易混淆\n牢记：sin = 对/斜，cos = 邻/斜', chapter:'勾股定理', type:'计算题', difficulty:'简单', reason:'概念不清', source:'周测', status:'reviewing', date:daysAgo(3), reviewCount:1, reviewStage:2, nextReview:daysAgo(1), lastReviewDate:daysAgo(1) },
+    { id:6, question:'分解因式：x² - 4xy + 4y² - 9', wrongAnswer:'原式 = (x-2y)² - 9 → 不会继续分解了', correctAnswer:'原式 = (x-2y)² - 9\n= (x-2y)² - 3²\n利用平方差公式：\n= (x-2y+3)(x-2y-3)\n关键：识别出完全平方式和平方差公式的叠加使用', chapter:'整式乘法与因式分解', type:'计算题', difficulty:'困难', reason:'方法错误', source:'期中考试', status:'pending', date:daysAgo(0), reviewCount:0, reviewStage:0, nextReview:futureDate(1), lastReviewDate:null },
+    { id:7, question:'一个圆的半径为 5，求该圆的内接正六边形的面积。', wrongAnswer:'正六边形面积 = 6×边长² = 6×5² = 150', correctAnswer:'圆内接正六边形的边长 = 半径 = 5\n每个正三角形面积 = (√3/4)×5² = 25√3/4\n正六边形面积 = 6 × 25√3/4 = 75√3/2\n注意：正六边形可分割为6个等边三角形，不能用边长²直接算', chapter:'圆', type:'应用题', difficulty:'中等', reason:'方法错误', source:'模拟考', status:'pending', date:daysAgo(1), reviewCount:0, reviewStage:0, nextReview:daysAgo(0), lastReviewDate:null }
+  ];
+}
+
+function saveData(data) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+let questions = loadData();
+let currentFilter = 'all';
+let currentChapter = 'all';
+let editingId = null;
+
+// P0: Migrate old data to include Ebbinghaus fields
+function migrateQuestions() {
+  const today = new Date().toISOString().split('T')[0];
+  let changed = false;
+  questions.forEach(q => {
+    if (q.reviewStage === undefined) {
+      changed = true;
+      if (q.status === 'mastered') {
+        q.reviewStage = 6;
+        q.nextReview = null;
+      } else if (q.status === 'reviewing') {
+        q.reviewStage = 1;
+        const dt = new Date();
+        dt.setDate(dt.getDate() + EBBINGHAUS_INTERVALS[1]);
+        q.nextReview = dt.toISOString().split('T')[0];
+      } else {
+        q.reviewStage = 0;
+        const dt = new Date(q.date);
+        dt.setDate(dt.getDate() + EBBINGHAUS_INTERVALS[0]);
+        q.nextReview = dt.toISOString().split('T')[0];
+      }
+      q.lastReviewDate = q.reviewCount > 0 ? q.date : null;
+    }
+  });
+  if (changed) saveData(questions);
+}
+migrateQuestions();
+
+// P0: Ebbinghaus helpers
+function isOverdue(q) {
+  if (q.status === 'mastered' || !q.nextReview) return false;
+  return q.nextReview <= new Date().toISOString().split('T')[0];
+}
+
+function getOverdueCount() {
+  return questions.filter(q => isOverdue(q)).length;
+}
+
+function getTodayReviewCount() {
+  const today = new Date().toISOString().split('T')[0];
+  return questions.filter(q => q.status !== 'mastered' && q.nextReview && q.nextReview <= today).length;
+}
+
+function getNextReviewDate(stage) {
+  if (stage >= 6) return null;
+  const dt = new Date();
+  dt.setDate(dt.getDate() + EBBINGHAUS_INTERVALS[Math.min(stage, 5)]);
+  return dt.toISOString().split('T')[0];
+}
+
+function markRemembered(id) {
+  const q = questions.find(q => q.id === id);
+  if (!q) return;
+  const today = new Date().toISOString().split('T')[0];
+  q.lastReviewDate = today;
+  q.reviewCount++;
+  if (q.reviewStage < 6) {
+    q.reviewStage++;
+  }
+  if (q.reviewStage >= 6) {
+    q.status = 'mastered';
+    q.nextReview = null;
+  } else {
+    q.status = 'reviewing';
+    q.nextReview = getNextReviewDate(q.reviewStage);
+  }
+  saveData(questions);
+}
+
+function markForgot(id) {
+  const q = questions.find(q => q.id === id);
+  if (!q) return;
+  const today = new Date().toISOString().split('T')[0];
+  q.lastReviewDate = today;
+  q.reviewCount++;
+  q.reviewStage = 0;
+  q.status = 'pending';
+  q.nextReview = getNextReviewDate(0);
+  saveData(questions);
+}
+
+// ====== Render Functions ======
+function updateStats() {
+  const total = questions.length;
+  const pending = questions.filter(q => q.status === 'pending').length;
+  const mastered = questions.filter(q => q.status === 'mastered').length;
+  const today = new Date().toISOString().split('T')[0];
+  const todayNew = questions.filter(q => q.date === today).length;
+  document.getElementById('totalCount').textContent = total;
+  document.getElementById('pendingCount').textContent = pending;
+  document.getElementById('masteredCount').textContent = mastered;
+  document.getElementById('todayCount').textContent = todayNew;
+
+  // P5: update review badge
+  const overdue = getOverdueCount();
+  const badge = document.getElementById('reviewBadge');
+  badge.textContent = overdue > 0 ? overdue : '';
+}
+
+function renderChapterFilter() {
+  const usedChapters = [...new Set(questions.map(q => q.chapter))].sort();
+  const container = document.getElementById('chapterFilter');
+  let html = '<button class="filter-chip active" data-chapter="all" onclick="setChapterFilter(this)">全部章节</button>';
+  usedChapters.forEach(ch => {
+    html += `<button class="filter-chip" data-chapter="${ch}" onclick="setChapterFilter(this)">${ch}</button>`;
+  });
+  container.innerHTML = html;
+}
+
+function getFilteredQuestions() {
+  let filtered = [...questions];
+  if (currentFilter === 'overdue') {
+    filtered = filtered.filter(q => isOverdue(q));
+  } else if (currentFilter !== 'all') {
+    filtered = filtered.filter(q => q.status === currentFilter);
+  }
+  if (currentChapter !== 'all') {
+    filtered = filtered.filter(q => q.chapter === currentChapter);
+  }
+  const search = document.getElementById('searchInput').value.trim().toLowerCase();
+  if (search) {
+    filtered = filtered.filter(q =>
+      q.question.toLowerCase().includes(search) ||
+      q.chapter.toLowerCase().includes(search) ||
+      q.reason.toLowerCase().includes(search)
+    );
+  }
+  filtered.sort((a, b) => {
+    // overdue first
+    const aOver = isOverdue(a) ? 0 : 1;
+    const bOver = isOverdue(b) ? 0 : 1;
+    if (aOver !== bOver) return aOver - bOver;
+    return b.date.localeCompare(a.date) || b.id - a.id;
+  });
+  return filtered;
+}
+
+function renderQuestionList() {
+  const list = getFilteredQuestions();
+  const container = document.getElementById('questionList');
+  if (list.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">📝</div>
+        <div class="empty-text">暂无错题</div>
+        <div class="empty-sub">点击右下角 + 按钮录入新错题</div>
+      </div>`;
+    return;
+  }
+  container.innerHTML = list.map(q => {
+    const diffClass = q.difficulty === '简单' ? 'easy' : q.difficulty === '中等' ? 'medium' : 'hard';
+    const statusClass = q.status;
+    const overdue = isOverdue(q);
+    // P0: Ebbinghaus progress dots
+    let ebbDots = '';
+    if (q.reviewStage !== undefined && q.reviewStage < 6) {
+      ebbDots = '<div class="ebbinghaus-dots">';
+      for (let i = 0; i < 6; i++) {
+        if (i < q.reviewStage) ebbDots += '<span class="eb-dot done"></span>';
+        else if (i === q.reviewStage) ebbDots += '<span class="eb-dot current"></span>';
+        else ebbDots += '<span class="eb-dot"></span>';
+      }
+      ebbDots += '</div>';
+    }
+    return `
+    <div class="question-card ${overdue ? 'overdue' : ''}" onclick="showDetail(${q.id})">
+      <div class="card-header">
+        <div class="card-tags">
+          <span class="tag tag-chapter">${q.chapter}</span>
+          <span class="tag tag-difficulty-${diffClass}">${q.difficulty}</span>
+          <span class="tag tag-type">${q.type}</span>
+          ${q.reason ? `<span class="tag" style="background:#FFF7ED;color:#C2410C">${q.reason}</span>` : ''}
+          ${overdue ? '<span class="tag tag-overdue">逾期</span>' : ''}
+        </div>
+        <span class="card-date">${q.date}</span>
+      </div>
+      <div class="card-question">${escHtml(q.question.substring(0, 80))}${q.question.length > 80 ? '...' : ''}</div>
+      <div class="card-answer-section">
+        <button class="answer-toggle" onclick="event.stopPropagation();toggleAnswer(this)">
+          ▶ 查看正确解答
+        </button>
+        <div class="answer-content">${escHtml(q.correctAnswer)}</div>
+      </div>
+      <div class="card-footer">
+        <div class="review-status">
+          <span class="review-dot ${statusClass}"></span>
+          ${STATUS_LABELS[q.status]}${q.reviewCount > 0 ? ' · 复习' + q.reviewCount + '次' : ''}
+          ${ebbDots}
+        </div>
+        <div class="card-actions">
+          <button class="card-action-btn" onclick="event.stopPropagation();showExtendBank(${q.id})">同类题</button>
+          <button class="card-action-btn" onclick="event.stopPropagation();editQuestion(${q.id})">编辑</button>
+          <button class="card-action-btn delete" onclick="event.stopPropagation();deleteQuestion(${q.id})">删除</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+}
+
+function toggleAnswer(btn) {
+  const content = btn.nextElementSibling;
+  content.classList.toggle('show');
+  btn.textContent = content.classList.contains('show') ? '▼ 隐藏解答' : '▶ 查看正确解答';
+}
+
+// ====== Statistics ======
+function renderStats() {
+  // Chapter chart
+  const chapterCount = {};
+  questions.forEach(q => { chapterCount[q.chapter] = (chapterCount[q.chapter] || 0) + 1; });
+  const sortedChapters = Object.entries(chapterCount).sort((a,b) => b[1] - a[1]);
+  const maxCh = Math.max(...Object.values(chapterCount), 1);
+  document.getElementById('chapterChart').innerHTML = sortedChapters.map(([ch, cnt], i) => `
+    <div class="bar-item">
+      <div class="bar-label">${ch.length > 5 ? ch.substring(0,5)+'..' : ch}</div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:${cnt/maxCh*100}%;background:${COLORS[i%COLORS.length]}"></div>
+      </div>
+      <div class="bar-value">${cnt}题</div>
+    </div>`).join('');
+
+  // Mastery donut
+  const pending = questions.filter(q => q.status === 'pending').length;
+  const reviewing = questions.filter(q => q.status === 'reviewing').length;
+  const mastered = questions.filter(q => q.status === 'mastered').length;
+  const total = questions.length || 1;
+  const p1 = pending/total, p2 = reviewing/total, p3 = mastered/total;
+  const circumference = 2 * Math.PI * 50;
+  let svg = `<svg width="140" height="140" viewBox="0 0 140 140" class="donut-svg">
+    <circle cx="70" cy="70" r="50" fill="none" stroke="#E9ECEF" stroke-width="20"/>
+    <circle cx="70" cy="70" r="50" fill="none" stroke="#FF6B6B" stroke-width="20"
+      stroke-dasharray="${p1*circumference} ${circumference-p1*circumference}"
+      stroke-dashoffset="0" transform="rotate(-90 70 70)"/>
+    <circle cx="70" cy="70" r="50" fill="none" stroke="#F39C12" stroke-width="20"
+      stroke-dasharray="${p2*circumference} ${circumference-p2*circumference}"
+      stroke-dashoffset="${-p1*circumference}" transform="rotate(-90 70 70)"/>
+    <circle cx="70" cy="70" r="50" fill="none" stroke="#2ECC71" stroke-width="20"
+      stroke-dasharray="${p3*circumference} ${circumference-p3*circumference}"
+      stroke-dashoffset="${-(p1+p2)*circumference}" transform="rotate(-90 70 70)"/>
+  </svg>`;
+  document.getElementById('masteryChart').innerHTML = `
+    ${svg}
+    <div class="donut-legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#FF6B6B"></div>待复习 ${pending}题</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#F39C12"></div>复习中 ${reviewing}题</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#2ECC71"></div>已掌握 ${mastered}题</div>
+    </div>`;
+
+  // Type chart
+  const typeCount = {};
+  questions.forEach(q => { typeCount[q.type] = (typeCount[q.type] || 0) + 1; });
+  const sortedTypes = Object.entries(typeCount).sort((a,b) => b[1] - a[1]);
+  const maxType = Math.max(...Object.values(typeCount), 1);
+  document.getElementById('typeChart').innerHTML = sortedTypes.map(([t, cnt], i) => `
+    <div class="bar-item">
+      <div class="bar-label">${t}</div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:${cnt/maxType*100}%;background:${COLORS[(i+3)%COLORS.length]}"></div>
+      </div>
+      <div class="bar-value">${cnt}题</div>
+    </div>`).join('');
+
+  // Heatmap
+  const heatData = [];
+  for (let i = 27; i >= 0; i--) {
+    const dt = new Date();
+    dt.setDate(dt.getDate() - i);
+    const ds = dt.toISOString().split('T')[0];
+    const cnt = questions.filter(q => q.date === ds).length;
+    heatData.push(cnt);
+  }
+  const maxHeat = Math.max(...heatData, 1);
+  document.getElementById('heatmap').innerHTML = heatData.map(cnt => {
+    const intensity = cnt / maxHeat;
+    const bg = cnt === 0 ? 'var(--gray-100)' :
+      intensity < 0.33 ? '#C6DBFF' :
+      intensity < 0.66 ? '#6B9BFA' : '#4F6EF7';
+    return `<div class="heatmap-cell" style="background:${bg}" title="${cnt}题"></div>`;
+  }).join('');
+}
+
+// ====== Review ======
+function renderReview() {
+  const pending = questions.filter(q => q.status === 'pending').length;
+  const reviewing = questions.filter(q => q.status === 'reviewing').length;
+  const mastered = questions.filter(q => q.status === 'mastered').length;
+  const total = questions.length || 1;
+  const percent = Math.round(mastered / total * 100);
+
+  document.getElementById('rPending').textContent = pending;
+  document.getElementById('rReviewing').textContent = reviewing;
+  document.getElementById('rMastered').textContent = mastered;
+  document.getElementById('masteryPercent').textContent = percent;
+
+  const ring = document.getElementById('progressRing');
+  const circumference = 2 * Math.PI * 50;
+  ring.style.strokeDashoffset = circumference - (percent / 100) * circumference;
+
+  // P2: reminder status
+  const reminderOn = localStorage.getItem(REMINDER_KEY) === 'true';
+  document.getElementById('reminderToggle').classList.toggle('active', reminderOn);
+  document.getElementById('reminderStatus').textContent = reminderOn ? `每天 ${new Date().getHours() < 10 ? '0' : ''}9:00 提醒` : '未开启';
+
+  // P4: sync status
+  const lastBackup = localStorage.getItem(BACKUP_KEY);
+  document.getElementById('syncStatus').textContent = lastBackup ? `上次备份：${lastBackup}` : '上次备份：从未';
+
+  // P5: review session button state
+  const todayReview = getTodayReviewCount();
+  const sessionBtn = document.getElementById('startSessionBtn');
+  sessionBtn.textContent = todayReview > 0 ? `🚀 开始今日复习 (${todayReview}题)` : '🎉 今日复习已完成';
+
+  // Review queue - overdue first, then by nextReview date
+  const today = new Date().toISOString().split('T')[0];
+  const reviewItems = questions.filter(q => q.status !== 'mastered')
+    .sort((a, b) => {
+      const aOver = isOverdue(a) ? 0 : 1;
+      const bOver = isOverdue(b) ? 0 : 1;
+      if (aOver !== bOver) return aOver - bOver;
+      const aNR = a.nextReview || '9999-99-99';
+      const bNR = b.nextReview || '9999-99-99';
+      return aNR.localeCompare(bNR);
+    });
+  const queueContainer = document.getElementById('reviewQueue');
+  if (reviewItems.length === 0) {
+    queueContainer.innerHTML = `
+      <div class="empty-state" style="padding:32px 20px">
+        <div class="empty-icon">🎉</div>
+        <div class="empty-text">全部掌握！</div>
+        <div class="empty-sub">当前没有需要复习的错题</div>
+      </div>`;
+    return;
+  }
+  queueContainer.innerHTML = reviewItems.map(q => {
+    const bgColor = q.status === 'pending' ? 'var(--accent-light)' : 'var(--warning-light)';
+    const overdue = isOverdue(q);
+    const icon = overdue ? '🔴' : q.status === 'pending' ? '🔴' : '🟡';
+    const subText = overdue ? '⚠️ 逾期待复习' : `${STATUS_LABELS[q.status]} · 下次${q.nextReview || '未定'}`;
+    return `
+    <div class="review-queue-item" onclick="showDetail(${q.id})">
+      <div class="review-queue-icon" style="background:${bgColor}">${icon}</div>
+      <div class="review-queue-info">
+        <div class="review-queue-title">${q.chapter} · ${q.type}</div>
+        <div class="review-queue-sub">${q.difficulty} · ${subText} · 复习${q.reviewCount}次</div>
+      </div>
+      <div class="review-queue-arrow">›</div>
+    </div>`;
+  }).join('');
+}
+
+// ====== Modal & Form ======
+function openAddModal() {
+  editingId = null;
+  document.getElementById('modalTitle').textContent = '录入新错题';
+  document.getElementById('fQuestion').value = '';
+  document.getElementById('fWrongAnswer').value = '';
+  document.getElementById('fCorrectAnswer').value = '';
+  document.getElementById('fChapter').value = '';
+  document.getElementById('fType').value = '';
+  document.getElementById('fSource').value = '';
+  document.getElementById('fEditId').value = '';
+  document.querySelectorAll('#difficultyChips .form-chip').forEach(c => c.classList.remove('selected'));
+  document.querySelectorAll('#reasonChips .form-chip').forEach(c => c.classList.remove('selected'));
+  // reset OCR
+  document.getElementById('ocrToggle').classList.remove('active');
+  document.getElementById('ocrPanel').style.display = 'none';
+  document.getElementById('handwritingToggle').classList.remove('active');
+  document.getElementById('ocrPreview').innerHTML = '点击下方按钮拍照或上传图片';
+  document.getElementById('addModal').classList.add('show');
+}
+
+function closeAddModal() {
+  document.getElementById('addModal').classList.remove('show');
+}
+
+function selectChip(el) {
+  const siblings = el.parentElement.querySelectorAll('.form-chip');
+  if (el.parentElement.id === 'difficultyChips') {
+    siblings.forEach(s => s.classList.remove('selected'));
+  }
+  el.classList.toggle('selected');
+}
+
+function saveQuestion() {
+  const question = document.getElementById('fQuestion').value.trim();
+  const correctAnswer = document.getElementById('fCorrectAnswer').value.trim();
+  const chapter = document.getElementById('fChapter').value;
+  const type = document.getElementById('fType').value;
+
+  if (!question || !correctAnswer || !chapter || !type) {
+    showToast('请填写必填项（题目、正确解答、章节、题型）');
+    return;
+  }
+
+  const wrongAnswer = document.getElementById('fWrongAnswer').value.trim();
+  const difficulty = document.querySelector('#difficultyChips .form-chip.selected')?.dataset.val || '中等';
+  const reason = Array.from(document.querySelectorAll('#reasonChips .form-chip.selected')).map(c => c.dataset.val).join('、') || '';
+  const source = document.getElementById('fSource').value.trim();
+  const editId = document.getElementById('fEditId').value;
+
+  if (editId) {
+    const idx = questions.findIndex(q => q.id === parseInt(editId));
+    if (idx !== -1) {
+      questions[idx] = { ...questions[idx], question, wrongAnswer, correctAnswer, chapter, type, difficulty, reason, source };
+    }
+    showToast('错题已更新');
+  } else {
+    const newId = questions.length > 0 ? Math.max(...questions.map(q => q.id)) + 1 : 1;
+    questions.push({
+      id: newId,
+      question, wrongAnswer, correctAnswer, chapter, type, difficulty, reason, source,
+      status: 'pending',
+      date: new Date().toISOString().split('T')[0],
+      reviewCount: 0,
+      reviewStage: 0,
+      nextReview: getNextReviewDate(0),
+      lastReviewDate: null
+    });
+    showToast('错题已录入');
+  }
+
+  saveData(questions);
+  closeAddModal();
+  refreshAll();
+}
+
+function editQuestion(id) {
+  const q = questions.find(q => q.id === id);
+  if (!q) return;
+  editingId = id;
+  document.getElementById('modalTitle').textContent = '编辑错题';
+  document.getElementById('fQuestion').value = q.question;
+  document.getElementById('fWrongAnswer').value = q.wrongAnswer || '';
+  document.getElementById('fCorrectAnswer').value = q.correctAnswer;
+  document.getElementById('fChapter').value = q.chapter;
+  document.getElementById('fType').value = q.type;
+  document.getElementById('fSource').value = q.source || '';
+  document.getElementById('fEditId').value = id;
+
+  document.querySelectorAll('#difficultyChips .form-chip').forEach(c => {
+    c.classList.toggle('selected', c.dataset.val === q.difficulty);
+  });
+  document.querySelectorAll('#reasonChips .form-chip').forEach(c => {
+    const reasons = (q.reason || '').split('、');
+    c.classList.toggle('selected', reasons.includes(c.dataset.val));
+  });
+
+  // reset OCR panel for edit mode
+  document.getElementById('ocrToggle').classList.remove('active');
+  document.getElementById('ocrPanel').style.display = 'none';
+
+  document.getElementById('addModal').classList.add('show');
+}
+
+function deleteQuestion(id) {
+  if (!confirm('确定删除此错题？删除后无法恢复。')) return;
+  questions = questions.filter(q => q.id !== id);
+  saveData(questions);
+  closeDetailModal();
+  refreshAll();
+  showToast('已删除');
+}
+
+function showDetail(id) {
+  const q = questions.find(q => q.id === id);
+  if (!q) return;
+  const diffClass = q.difficulty === '简单' ? 'easy' : q.difficulty === '中等' ? 'medium' : 'hard';
+  const overdue = isOverdue(q);
+
+  // P0: Ebbinghaus info
+  let ebbInfo = '';
+  if (q.reviewStage !== undefined) {
+    const stageText = q.reviewStage >= 6 ? '已掌握 ✅' : `第${q.reviewStage}阶段 / 共6阶段`;
+    const nextText = q.nextReview ? (overdue ? '⚠️ 已逾期' : `下次：${q.nextReview}`) : '—';
+    ebbInfo = `
+    <div class="detail-section">
+      <div class="detail-label">🧠 艾宾浩斯复习进度</div>
+      <div style="display:flex;gap:4px;margin:8px 0">
+        ${[0,1,2,3,4,5].map(i => `<div style="width:28px;height:6px;border-radius:3px;background:${i < q.reviewStage ? 'var(--success)' : i === q.reviewStage ? 'var(--primary)' : 'var(--gray-200)'}"></div>`).join('')}
+      </div>
+      <div style="font-size:12px;color:var(--gray-600)">${stageText} · ${nextText}</div>
+    </div>`;
+  }
+
+  document.getElementById('detailContent').innerHTML = `
+    <div class="detail-section">
+      <div class="detail-label">题目</div>
+      <div class="detail-value">${escHtml(q.question)}</div>
+    </div>
+    ${q.wrongAnswer ? `<div class="detail-section">
+      <div class="detail-label" style="color:var(--accent)">错误答案</div>
+      <div class="detail-value" style="background:var(--accent-light);padding:10px;border-radius:8px">${escHtml(q.wrongAnswer)}</div>
+    </div>` : ''}
+    <div class="detail-section">
+      <div class="detail-label" style="color:var(--success)">正确解答</div>
+      <div class="detail-value" style="background:var(--success-light);padding:10px;border-radius:8px">${escHtml(q.correctAnswer)}</div>
+    </div>
+    <div class="detail-section">
+      <div class="detail-label">标签</div>
+      <div class="detail-tags">
+        <span class="tag tag-chapter">${q.chapter}</span>
+        <span class="tag tag-difficulty-${diffClass}">${q.difficulty}</span>
+        <span class="tag tag-type">${q.type}</span>
+        ${q.reason ? `<span class="tag" style="background:#FFF7ED;color:#C2410C">${q.reason}</span>` : ''}
+        ${overdue ? '<span class="tag tag-overdue">逾期</span>' : ''}
+      </div>
+    </div>
+    ${q.source ? `<div class="detail-section">
+      <div class="detail-label">来源</div>
+      <div class="detail-value">${escHtml(q.source)}</div>
+    </div>` : ''}
+    ${ebbInfo}
+    <div class="detail-section">
+      <div class="detail-label">掌握状态</div>
+      <div class="mastery-selector">
+        <button class="mastery-btn ${q.status==='pending'?'active-pending':''}" onclick="setStatus(${q.id},'pending')">🔴 待复习</button>
+        <button class="mastery-btn ${q.status==='reviewing'?'active-reviewing':''}" onclick="setStatus(${q.id},'reviewing')">🟡 复习中</button>
+        <button class="mastery-btn ${q.status==='mastered'?'active-mastered':''}" onclick="setStatus(${q.id},'mastered')">🟢 已掌握</button>
+      </div>
+    </div>
+    ${q.status !== 'mastered' ? `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+      <button style="padding:10px;background:var(--success);color:white;border:none;border-radius:var(--radius-md);cursor:pointer;font-family:inherit;font-size:14px;font-weight:600" onclick="markRemembered(${q.id});showDetail(${q.id});refreshAll()">✅ 记住了</button>
+      <button style="padding:10px;background:var(--accent);color:white;border:none;border-radius:var(--radius-md);cursor:pointer;font-family:inherit;font-size:14px;font-weight:600" onclick="markForgot(${q.id});showDetail(${q.id});refreshAll()">❌ 还不会</button>
+    </div>` : ''}
+    <div style="display:flex;gap:8px;margin-top:16px">
+      <button class="btn-primary" style="flex:1" onclick="editQuestion(${q.id});closeDetailModal()">编辑</button>
+      <button style="flex:1;padding:12px;background:none;border:1px solid var(--primary);border-radius:var(--radius-md);color:var(--primary);cursor:pointer;font-family:inherit;font-size:15px" onclick="showExtendBank(${q.id});closeDetailModal()">📚 同类题</button>
+      <button style="flex:1;padding:12px;background:none;border:1px solid var(--accent);border-radius:var(--radius-md);color:var(--accent);cursor:pointer;font-family:inherit;font-size:15px" onclick="deleteQuestion(${q.id})">删除</button>
+    </div>
+  `;
+  document.getElementById('detailModal').classList.add('show');
+}
+
+function closeDetailModal() {
+  document.getElementById('detailModal').classList.remove('show');
+}
+
+function setStatus(id, status) {
+  const q = questions.find(q => q.id === id);
+  if (!q) return;
+  q.status = status;
+  if (status === 'mastered') {
+    q.reviewStage = 6;
+    q.nextReview = null;
+  } else if (status === 'reviewing' && q.reviewStage === 0) {
+    q.reviewStage = 1;
+    q.nextReview = getNextReviewDate(1);
+  }
+  if (status !== 'pending') q.reviewCount++;
+  q.lastReviewDate = new Date().toISOString().split('T')[0];
+  saveData(questions);
+  showDetail(id);
+  refreshAll();
+  showToast(`已标记为「${STATUS_LABELS[status]}」`);
+}
+
+// ====== Filter ======
+function setFilter(el) {
+  document.querySelectorAll('#filterBar .filter-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  currentFilter = el.dataset.filter;
+  renderQuestionList();
+}
+
+function setChapterFilter(el) {
+  document.querySelectorAll('#chapterFilter .filter-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  currentChapter = el.dataset.chapter;
+  renderQuestionList();
+}
+
+function filterQuestions() {
+  renderQuestionList();
+}
+
+// ====== Tab Switch ======
+function switchTab(el) {
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.getElementById(el.dataset.tab).classList.add('active');
+
+  if (el.dataset.tab === 'tab-stats') renderStats();
+  if (el.dataset.tab === 'tab-review') renderReview();
+}
+
+// ====== Toast ======
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+// ====== Import/Export ======
+function exportData() {
+  const blob = new Blob([JSON.stringify(questions, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `错题通_备份_${new Date().toISOString().split('T')[0]}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  localStorage.setItem(BACKUP_KEY, new Date().toISOString().split('T')[0]);
+  showToast('数据已导出');
+}
+
+function importDataPrompt() {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.json';
+  input.onchange = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        const imported = JSON.parse(ev.target.result);
+        if (Array.isArray(imported)) {
+          const maxId = questions.length > 0 ? Math.max(...questions.map(q => q.id)) : 0;
+          imported.forEach((q, i) => {
+            if (!questions.find(ex => ex.id === q.id)) {
+              q.id = maxId + i + 1;
+              // Ensure Ebbinghaus fields
+              if (q.reviewStage === undefined) {
+                if (q.status === 'mastered') { q.reviewStage = 6; q.nextReview = null; }
+                else if (q.status === 'reviewing') { q.reviewStage = 1; q.nextReview = getNextReviewDate(1); }
+                else { q.reviewStage = 0; q.nextReview = getNextReviewDate(0); }
+                q.lastReviewDate = q.reviewCount > 0 ? q.date : null;
+              }
+              questions.push(q);
+            }
+          });
+          saveData(questions);
+          refreshAll();
+          showToast(`成功导入 ${imported.length} 条错题`);
+        }
+      } catch(err) {
+        showToast('导入失败：文件格式不正确');
+      }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+
+// ========== P1: OCR & Handwriting Removal ==========
+let ocrImageSrc = null;
+let removeHandwriting = false;
+
+function toggleOcrMode() {
+  const toggle = document.getElementById('ocrToggle');
+  toggle.classList.toggle('active');
+  document.getElementById('ocrPanel').style.display = toggle.classList.contains('active') ? 'block' : 'none';
+}
+
+function toggleHandwritingRemoval() {
+  const toggle = document.getElementById('handwritingToggle');
+  toggle.classList.toggle('active');
+  removeHandwriting = toggle.classList.contains('active');
+}
+
+function captureImage() {
+  document.getElementById('cameraInput').click();
+}
+
+function uploadImage() {
+  document.getElementById('ocrFileInput').click();
+}
+
+function handleOcrFile(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    ocrImageSrc = e.target.result;
+    if (removeHandwriting) {
+      processImage(ocrImageSrc);
+    } else {
+      document.getElementById('ocrPreview').innerHTML = `<img src="${ocrImageSrc}" alt="preview">`;
+    }
+  };
+  reader.readAsDataURL(file);
+  event.target.value = '';
+}
+
+function processImage(src) {
+  const img = new Image();
+  img.onload = () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = img.width;
+    canvas.height = img.height;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0);
+
+    // Grayscale + threshold to remove light handwriting
+    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const data = imageData.data;
+    const threshold = 140;
+    for (let i = 0; i < data.length; i += 4) {
+      const gray = data[i] * 0.299 + data[i+1] * 0.587 + data[i+2] * 0.114;
+      if (gray > threshold) {
+        data[i] = 255; data[i+1] = 255; data[i+2] = 255;
+      } else {
+        // Keep dark text (printed)
+        const enhanced = Math.min(gray * 0.6, 0);
+        data[i] = enhanced; data[i+1] = enhanced; data[i+2] = enhanced;
+      }
+    }
+    ctx.putImageData(imageData, 0, 0);
+
+    document.getElementById('ocrPreview').innerHTML = '';
+    document.getElementById('ocrPreview').appendChild(canvas);
+    canvas.style.maxWidth = '100%';
+    canvas.style.borderRadius = 'var(--radius-md)';
+  };
+  img.src = src;
+}
+
+function runOcr() {
+  if (!ocrImageSrc) {
+    showToast('请先上传或拍摄图片');
+    return;
+  }
+  // Get the image source for OCR (processed or original)
+  let imgSrc = ocrImageSrc;
+  const previewEl = document.getElementById('ocrPreview');
+  const canvas = previewEl.querySelector('canvas');
+  if (canvas) {
+    imgSrc = canvas.toDataURL('image/png');
+  }
+
+  showToast('正在识别中，请稍候...');
+  const ocrBtn = document.querySelector('.ocr-btn:nth-child(3)');
+  if (ocrBtn) { ocrBtn.textContent = '⏳ 识别中...'; ocrBtn.disabled = true; }
+
+  if (typeof Tesseract !== 'undefined') {
+    Tesseract.recognize(imgSrc, 'chi_sim+eng', {
+      logger: m => {
+        if (m.status === 'recognizing text') {
+          const pct = Math.round((m.progress || 0) * 100);
+          if (ocrBtn) ocrBtn.textContent = `⏳ ${pct}%`;
+        }
+      }
+    }).then(({ data: { text } }) => {
+      const cleaned = text.trim();
+      if (cleaned) {
+        document.getElementById('fQuestion').value = cleaned;
+        showToast('识别完成，请检查并修正文字');
+      } else {
+        showToast('未能识别到文字，请手动输入');
+      }
+      if (ocrBtn) { ocrBtn.textContent = '🔍 识别'; ocrBtn.disabled = false; }
+    }).catch(err => {
+      console.error('OCR error:', err);
+      showToast('识别失败，请手动输入');
+      if (ocrBtn) { ocrBtn.textContent = '🔍 识别'; ocrBtn.disabled = false; }
+    });
+  } else {
+    showToast('OCR引擎加载失败，请手动输入');
+    document.getElementById('fQuestion').focus();
+    if (ocrBtn) { ocrBtn.textContent = '🔍 识别'; ocrBtn.disabled = false; }
+  }
+}
+
+// ========== P2: Review Reminders ==========
+function toggleReminder() {
+  const toggle = document.getElementById('reminderToggle');
+  const isOn = toggle.classList.contains('active');
+
+  if (isOn) {
+    localStorage.setItem(REMINDER_KEY, 'false');
+    toggle.classList.remove('active');
+    document.getElementById('reminderStatus').textContent = '未开启';
+    showToast('复习提醒已关闭');
+  } else {
+    if ('Notification' in window) {
+      Notification.requestPermission().then(permission => {
+        if (permission === 'granted') {
+          localStorage.setItem(REMINDER_KEY, 'true');
+          toggle.classList.add('active');
+          document.getElementById('reminderStatus').textContent = '每天 09:00 提醒';
+          showToast('复习提醒已开启');
+          scheduleReminder();
+        } else {
+          showToast('请在浏览器设置中允许通知');
+        }
+      });
+    } else {
+      showToast('当前浏览器不支持通知功能');
+    }
+  }
+}
+
+function scheduleReminder() {
+  // Check every minute if it's 9:00 AM
+  setInterval(() => {
+    const now = new Date();
+    if (now.getHours() === 9 && now.getMinutes() === 0) {
+      const overdue = getOverdueCount();
+      const today = getTodayReviewCount();
+      if (overdue > 0 || today > 0) {
+        new Notification('错题通 · 复习提醒', {
+          body: `你有 ${overdue} 道逾期题目，${today} 道今日待复习`,
+          icon: '📐'
+        });
+      }
+    }
+  }, 60000);
+}
+
+// Auto-start reminder if enabled
+if (localStorage.getItem(REMINDER_KEY) === 'true' && 'Notification' in window && Notification.permission === 'granted') {
+  scheduleReminder();
+}
+
+// ========== P3: Question Bank Import ==========
+function openBankModal() {
+  document.getElementById('bankModal').classList.add('show');
+}
+
+function closeBankModal() {
+  document.getElementById('bankModal').classList.remove('show');
+}
+
+function importBank() {
+  const raw = document.getElementById('bankJsonInput').value.trim();
+  if (!raw) {
+    showToast('请粘贴JSON数据');
+    return;
+  }
+  try {
+    const bank = JSON.parse(raw);
+    let count = 0;
+    const maxId = questions.length > 0 ? Math.max(...questions.map(q => q.id)) : 0;
+    let nextId = maxId + 1;
+
+    for (const [chapter, items] of Object.entries(bank)) {
+      if (!Array.isArray(items)) continue;
+      items.forEach(item => {
+        if (!item.q || !item.a) return;
+        questions.push({
+          id: nextId++,
+          question: item.q,
+          wrongAnswer: '',
+          correctAnswer: item.a,
+          chapter: chapter,
+          type: item.type || '计算题',
+          difficulty: item.diff || '中等',
+          reason: '',
+          source: item.source || '题库导入',
+          status: 'pending',
+          date: new Date().toISOString().split('T')[0],
+          reviewCount: 0,
+          reviewStage: 0,
+          nextReview: getNextReviewDate(0),
+          lastReviewDate: null
+        });
+        count++;
+      });
+    }
+    saveData(questions);
+    closeBankModal();
+    refreshAll();
+    showToast(`成功导入 ${count} 道题目`);
+  } catch(err) {
+    showToast('导入失败：JSON格式不正确');
+  }
+}
+
+// ========== P4: Sync & Share ==========
+function openShareModal(mode) {
+  const modal = document.getElementById('shareModal');
+  const title = document.getElementById('shareModalTitle');
+  const content = document.getElementById('shareContent');
+
+  if (mode === 'sync') {
+    title.textContent = '☁️ 数据备份与恢复';
+    const shareCode = generateShareCode();
+    content.innerHTML = `
+      <div class="form-group">
+        <label class="form-label">📤 导出分享码</label>
+        <textarea class="share-textarea" id="shareCodeOutput" readonly>${shareCode}</textarea>
+        <button class="btn-primary" style="margin-top:8px" onclick="copyShareCode()">复制分享码</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">📥 导入分享码</label>
+        <textarea class="share-textarea" id="shareCodeInput" placeholder="粘贴分享码..."></textarea>
+        <button class="btn-primary" style="margin-top:8px" onclick="importShareCode()">恢复数据</button>
+      </div>
+    `;
+    localStorage.setItem(BACKUP_KEY, new Date().toISOString().split('T')[0]);
+  }
+  modal.classList.add('show');
+}
+
+function closeShareModal() {
+  document.getElementById('shareModal').classList.remove('show');
+}
+
+function generateShareCode() {
+  try {
+    const json = JSON.stringify(questions);
+    return btoa(unescape(encodeURIComponent(json)));
+  } catch(e) {
+    return '';
+  }
+}
+
+function copyShareCode() {
+  const textarea = document.getElementById('shareCodeOutput');
+  textarea.select();
+  document.execCommand('copy');
+  showToast('分享码已复制到剪贴板');
+}
+
+function importShareCode() {
+  const code = document.getElementById('shareCodeInput').value.trim();
+  if (!code) {
+    showToast('请粘贴分享码');
+    return;
+  }
+  try {
+    const json = decodeURIComponent(escape(atob(code)));
+    const imported = JSON.parse(json);
+    if (Array.isArray(imported)) {
+      if (!confirm(`将导入 ${imported.length} 条数据，是否覆盖当前数据？`)) return;
+      questions = imported;
+      // Ensure Ebbinghaus fields
+      questions.forEach(q => {
+        if (q.reviewStage === undefined) {
+          if (q.status === 'mastered') { q.reviewStage = 6; q.nextReview = null; }
+          else if (q.status === 'reviewing') { q.reviewStage = 1; q.nextReview = getNextReviewDate(1); }
+          else { q.reviewStage = 0; q.nextReview = getNextReviewDate(0); }
+          q.lastReviewDate = q.reviewCount > 0 ? q.date : null;
+        }
+      });
+      saveData(questions);
+      closeShareModal();
+      refreshAll();
+      showToast(`成功恢复 ${imported.length} 条数据`);
+    } else {
+      showToast('分享码格式不正确');
+    }
+  } catch(e) {
+    showToast('分享码无效，请检查后重试');
+  }
+}
+
+// ========== P5: Review Session Mode ==========
+let sessionQueue = [];
+let sessionIndex = 0;
+
+function startReviewSession() {
+  const today = new Date().toISOString().split('T')[0];
+  sessionQueue = questions.filter(q => q.status !== 'mastered' && q.nextReview && q.nextReview <= today)
+    .sort((a, b) => {
+      const aOver = isOverdue(a) ? 0 : 1;
+      const bOver = isOverdue(b) ? 0 : 1;
+      if (aOver !== bOver) return aOver - bOver;
+      return (a.nextReview || '').localeCompare(b.nextReview || '');
+    });
+
+  if (sessionQueue.length === 0) {
+    showToast('今日没有需要复习的题目');
+    return;
+  }
+
+  sessionIndex = 0;
+  document.getElementById('reviewSessionOverlay').classList.add('show');
+  renderSessionCard();
+}
+
+function renderSessionCard() {
+  if (sessionIndex >= sessionQueue.length) {
+    renderSessionComplete();
+    return;
+  }
+
+  const q = sessionQueue[sessionIndex];
+  const total = sessionQueue.length;
+  const progress = ((sessionIndex) / total * 100).toFixed(0);
+
+  document.getElementById('sessionProgress').textContent = `${sessionIndex + 1} / ${total}`;
+  document.getElementById('sessionProgressBar').style.width = progress + '%';
+
+  document.getElementById('sessionBody').innerHTML = `
+    <div class="session-card">
+      <div style="display:flex;gap:6px;margin-bottom:12px">
+        <span class="tag tag-chapter">${q.chapter}</span>
+        <span class="tag tag-type">${q.type}</span>
+        <span class="tag tag-difficulty-${q.difficulty === '简单' ? 'easy' : q.difficulty === '中等' ? 'medium' : 'hard'}">${q.difficulty}</span>
+      </div>
+      <div class="session-question-text">${escHtml(q.question)}</div>
+      <button class="session-reveal-btn" onclick="revealSessionAnswer()">👆 点击查看正确解答</button>
+      <div class="session-answer-box" id="sessionAnswerBox">${escHtml(q.correctAnswer)}</div>
+      <div class="session-judge-btns">
+        <button class="judge-btn judge-remember" onclick="sessionJudge('remember')">✅ 记住了</button>
+        <button class="judge-btn judge-forgot" onclick="sessionJudge('forgot')">❌ 还不会</button>
+      </div>
+    </div>
+  `;
+}
+
+function revealSessionAnswer() {
+  document.getElementById('sessionAnswerBox').classList.add('show');
+}
+
+function sessionJudge(result) {
+  const q = sessionQueue[sessionIndex];
+  if (result === 'remember') {
+    markRemembered(q.id);
+  } else {
+    markForgot(q.id);
+  }
+  sessionIndex++;
+  renderSessionCard();
+  refreshAll();
+}
+
+function renderSessionComplete() {
+  const total = sessionQueue.length;
+  const remembered = sessionQueue.filter(q => q.reviewStage >= 6 || (q.nextReview && q.nextReview > new Date().toISOString().split('T')[0])).length;
+
+  document.getElementById('sessionProgress').textContent = '完成';
+  document.getElementById('sessionProgressBar').style.width = '100%';
+
+  document.getElementById('sessionBody').innerHTML = `
+    <div class="session-complete">
+      <div class="session-complete-icon">🏆</div>
+      <div class="session-complete-title">复习完成！</div>
+      <div class="session-complete-sub">本轮复习 ${total} 道题目</div>
+      <button class="session-exit-btn" onclick="exitReviewSession()">返回</button>
+    </div>
+  `;
+}
+
+function exitReviewSession() {
+  document.getElementById('reviewSessionOverlay').classList.remove('show');
+  sessionQueue = [];
+  sessionIndex = 0;
+  refreshAll();
+}
+
+// ====== Refresh ======
+function refreshAll() {
+  updateStats();
+  renderChapterFilter();
+  renderQuestionList();
+}
+
+// ====== Close modal on overlay click ======
+document.getElementById('addModal').addEventListener('click', function(e) {
+  if (e.target === this) closeAddModal();
+});
+document.getElementById('detailModal').addEventListener('click', function(e) {
+  if (e.target === this) closeDetailModal();
+});
+document.getElementById('bankModal').addEventListener('click', function(e) {
+  if (e.target === this) closeBankModal();
+});
+document.getElementById('shareModal').addEventListener('click', function(e) {
+  if (e.target === this) closeShareModal();
+});
+document.getElementById('printModal').addEventListener('click', function(e) {
+  if (e.target === this) closePrintModal();
+});
+document.getElementById('extendModal').addEventListener('click', function(e) {
+  if (e.target === this) closeExtendModal();
+});
+
+// ====== Init ======
+refreshAll();
+
+// ========== Print Module ==========
+let printSelectedChapters = new Set();
+
+function openPrintModal() {
+  const usedChapters = [...new Set(questions.map(q => q.chapter))].sort();
+  printSelectedChapters = new Set(usedChapters); // select all by default
+  const container = document.getElementById('printChapterList');
+  container.innerHTML = usedChapters.map(ch => `
+    <label class="print-check-item">
+      <input type="checkbox" checked data-chapter="${ch}" onchange="togglePrintChapter(this)">
+      ${ch}
+    </label>
+  `).join('');
+  updatePrintPreview();
+  document.getElementById('printModal').classList.add('show');
+}
+
+function closePrintModal() {
+  document.getElementById('printModal').classList.remove('show');
+}
+
+function togglePrintChapter(el) {
+  if (el.checked) {
+    printSelectedChapters.add(el.dataset.chapter);
+  } else {
+    printSelectedChapters.delete(el.dataset.chapter);
+  }
+  updatePrintPreview();
+}
+
+function updatePrintPreview() {
+  const filtered = questions.filter(q => printSelectedChapters.has(q.chapter));
+  document.getElementById('printPreviewInfo').textContent = `将打印 ${filtered.length} 道错题`;
+}
+
+function executePrint() {
+  const showQuestion = document.getElementById('printQuestion').checked;
+  const showWrong = document.getElementById('printWrongAns').checked;
+  const showCorrect = document.getElementById('printCorrectAns').checked;
+  const showTags = document.getElementById('printTags').checked;
+  const blankAnswer = document.getElementById('printBlank').checked;
+
+  const filtered = questions.filter(q => printSelectedChapters.has(q.chapter));
+  if (filtered.length === 0) {
+    showToast('没有选中任何错题');
+    return;
+  }
+
+  // Build print content
+  const now = new Date();
+  const dateStr = `${now.getFullYear()}/${now.getMonth()+1}/${now.getDate()}`;
+
+  let html = `
+    <div class="print-header" style="display:none">
+      <h1>📐 错题通 · 数学错题集</h1>
+      <p>打印日期：${dateStr} ｜ 共 ${filtered.length} 道题</p>
+    </div>
+  `;
+
+  filtered.forEach((q, idx) => {
+    const diffClass = q.difficulty === '简单' ? 'easy' : q.difficulty === '中等' ? 'medium' : 'hard';
+    html += `<div class="question-card">`;
+    if (showTags) {
+      html += `<div class="card-header">
+        <div class="card-tags">
+          <span class="tag tag-chapter">${q.chapter}</span>
+          <span class="tag tag-difficulty-${diffClass}">${q.difficulty}</span>
+          <span class="tag tag-type">${q.type}</span>
+        </div>
+        <span class="card-date">第${idx+1}题</span>
+      </div>`;
+    }
+    if (showQuestion) {
+      html += `<div class="card-question" style="white-space:pre-line">${escHtml(q.question)}</div>`;
+    }
+    if (showWrong && q.wrongAnswer) {
+      html += `<div class="card-answer-section">
+        <div style="font-size:12px;color:var(--accent);margin-bottom:4px">❌ 错误答案</div>
+        <div style="font-size:13px;line-height:1.6;white-space:pre-line;background:var(--accent-light);padding:8px;border-radius:6px">${escHtml(q.wrongAnswer)}</div>
+      </div>`;
+    }
+    if (blankAnswer) {
+      html += `<div class="card-answer-section">
+        <div style="font-size:12px;color:var(--primary);margin-bottom:4px">✏️ 解答区</div>
+        <div class="answer-content print-blank" style="display:block;min-height:80px;background:white;border:1px dashed #ccc"></div>
+      </div>`;
+    } else if (showCorrect) {
+      html += `<div class="card-answer-section">
+        <div style="font-size:12px;color:var(--success);margin-bottom:4px">✅ 正确解答</div>
+        <div class="answer-content show" style="font-size:13px;line-height:1.6;white-space:pre-line">${escHtml(q.correctAnswer)}</div>
+      </div>`;
+    }
+    html += `</div>`;
+  });
+
+  html += `<div class="print-footer" style="display:none">错题通 · 上海初中数学错题集 · ${dateStr}</div>`;
+
+  // Create print window
+  const printWin = window.open('', '_blank');
+  printWin.document.write(`
+    <!DOCTYPE html>
+    <html lang="zh-CN">
+    <head>
+    <meta charset="UTF-8">
+    <title>错题通 · 打印</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body { font-family: "PingFang SC", "Noto Sans SC", "SimSun", serif; font-size: 13px; line-height: 1.6; color: #333; padding: 20px; }
+      .print-header { display: block !important; text-align: center; padding: 16px 0; border-bottom: 2px solid #333; margin-bottom: 16px; }
+      .print-header h1 { font-size: 20px; margin-bottom: 4px; }
+      .print-header p { font-size: 11px; color: #666; }
+      .question-card { border: 1px solid #ddd; border-radius: 8px; padding: 14px; margin-bottom: 12px; break-inside: avoid; page-break-inside: avoid; }
+      .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+      .card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+      .tag { padding: 1px 6px; border-radius: 3px; font-size: 10px; }
+      .tag-chapter { background: #EEF1FE; color: #4F6EF7; }
+      .tag-difficulty-easy { background: #EAFAF1; color: #2ECC71; }
+      .tag-difficulty-medium { background: #FEF5E7; color: #F39C12; }
+      .tag-difficulty-hard { background: #FFF0F0; color: #FF6B6B; }
+      .tag-type { background: #F3E8FF; color: #8B5CF6; }
+      .card-date { font-size: 10px; color: #999; }
+      .card-question { font-size: 13px; line-height: 1.8; margin-bottom: 10px; white-space: pre-line; }
+      .card-answer-section { border-top: 1px dashed #ddd; padding-top: 8px; margin-top: 8px; }
+      .answer-content { font-size: 12px; line-height: 1.7; white-space: pre-line; background: #EAFAF1; padding: 8px; border-radius: 6px; }
+      .answer-content.print-blank { background: white; border: 1px dashed #ccc; min-height: 80px; }
+      .print-footer { display: block !important; text-align: center; font-size: 10px; color: #999; padding-top: 12px; border-top: 1px solid #ddd; margin-top: 16px; }
+      @media print { .print-header, .print-footer { display: block !important; } }
+    </style>
+    </head>
+    <body>${html}</body>
+    </html>
+  `);
+  printWin.document.close();
+  printWin.onload = () => { printWin.print(); };
+  closePrintModal();
+}
+
+// ========== Extend Bank ==========
+const EXTEND_BANK = {
+  '有理数': [
+    {q:'计算：(-3)² + (-2)³ - (-1)⁰', a:'(-3)² + (-2)³ - (-1)⁰\n= 9 + (-8) - 1\n= 9 - 8 - 1\n= 0', type:'计算题', diff:'中等'},
+    {q:'已知 |a| = 5，|b| = 3，且 a > b，求 a + b 的值。', a:'由 |a|=5 得 a=5 或 a=-5\n由 |b|=3 得 b=3 或 b=-3\n∵ a > b\n当 a=5 时：b=3 或 b=-3，a+b=8 或 2\n当 a=-5 时：b=3 或 b=-3，但 -5<3，-5<-3，不满足 a>b\n∴ a+b = 8 或 2', type:'计算题', diff:'困难'},
+    {q:'若 a、b 互为相反数，c、d 互为倒数，求 (a+b)²⁰²⁵ + cd - 1 的值。', a:'∵ a、b 互为相反数 ∴ a+b = 0\n∵ c、d 互为倒数 ∴ cd = 1\n∴ (a+b)²⁰²⁵ + cd - 1\n= 0²⁰²⁵ + 1 - 1\n= 0', type:'计算题', diff:'简单'},
+    {q:'比较大小：-3/7 和 -2/5', a:'|−3/7| = 3/7 = 15/35\n|−2/5| = 2/5 = 14/35\n∵ 15/35 > 14/35\n∴ −3/7 < −2/5\n（两个负数，绝对值大的反而小）', type:'计算题', diff:'简单'},
+  ],
+  '一元一次方程': [
+    {q:'解方程：3(x-2) - 2(x+1) = 5', a:'3x - 6 - 2x - 2 = 5\nx - 8 = 5\nx = 13', type:'计算题', diff:'简单'},
+    {q:'解方程：(2x+1)/3 - (x-1)/2 = 1', a:'两边乘6：\n2(2x+1) - 3(x-1) = 6\n4x+2 - 3x+3 = 6\nx + 5 = 6\nx = 1', type:'计算题', diff:'中等'},
+    {q:'小明比小红大3岁，5年后两人年龄之和为31岁，求两人现在年龄。', a:'设小红现在 x 岁，则小明 x+3 岁\n5年后：小红 x+5，小明 x+3+5=x+8\n(x+5) + (x+8) = 31\n2x + 13 = 31\n2x = 18\nx = 9\n∴ 小红9岁，小明12岁', type:'应用题', diff:'中等'},
+  ],
+  '二元一次方程组': [
+    {q:'解方程组：\nx + y = 7\n3x - y = 5', a:'①+②：4x = 12，x = 3\n代入①：3 + y = 7，y = 4\n∴ x=3, y=4', type:'计算题', diff:'简单'},
+    {q:'解方程组：\n2x + 5y = 19\n3x + 4y = 17', a:'①×3：6x + 15y = 57 ③\n②×2：6x + 8y = 34 ④\n③-④：7y = 23，y = 23/7\n代回①：2x + 115/7 = 19\n2x = 133/7 - 115/7 = 18/7\nx = 9/7\n∴ x=9/7, y=23/7', type:'计算题', diff:'困难'},
+  ],
+  '几何初步': [
+    {q:'∠A 的余角是 35°，求 ∠A 的补角。', a:'∠A 的余角 = 35°\n∴ ∠A = 90° - 35° = 55°\n∠A 的补角 = 180° - 55° = 125°', type:'计算题', diff:'简单'},
+    {q:'已知 ∠AOB = 70°，OC 是 ∠AOB 的平分线，OD 是 ∠BOA 的邻补角的平分线，求 ∠COD 的度数。', a:'OC 平分 ∠AOB：∠AOC = 35°\n∠AOB 的邻补角 = 180°-70° = 110°\nOD 平分该邻补角：∠AOD = 35° + 55° = 90°\n（从OA开始，∠AOC=35°，∠AOD=35°+55°=90°）\n∠COD = ∠AOD - ∠AOC = 90° - 35° = 55°', type:'证明题', diff:'困难'},
+  ],
+  '整式乘法与因式分解': [
+    {q:'分解因式：4x² - 9y²', a:'= (2x)² - (3y)²\n= (2x + 3y)(2x - 3y)\n利用平方差公式', type:'计算题', diff:'简单'},
+    {q:'分解因式：x⁴ - 18x² + 81', a:'= (x²)² - 18(x²) + 81\n= (x² - 9)²\n= [(x+3)(x-3)]²\n= (x+3)²(x-3)²', type:'计算题', diff:'中等'},
+    {q:'计算：(2x-1)(2x+1) - (2x-1)²', a:'= (4x²-1) - (4x²-4x+1)\n= 4x² - 1 - 4x² + 4x - 1\n= 4x - 2', type:'计算题', diff:'中等'},
+  ],
+  '一次函数': [
+    {q:'已知一次函数 y = kx + b 的图象过点(1,3)和(-2,0)，求解析式。', a:'代入(1,3)：k + b = 3 ①\n代入(-2,0)：-2k + b = 0 ②\n①-②：3k = 3，k = 1\n代入①：1 + b = 3，b = 2\n∴ y = x + 2', type:'计算题', diff:'中等'},
+    {q:'一次函数 y = -2x + 4 的图象与 x 轴、y 轴分别交于 A、B 两点，求 △AOB 的面积。', a:'与x轴交点：y=0，-2x+4=0，x=2，A(2,0)\n与y轴交点：x=0，y=4，B(0,4)\nS△AOB = ½ × |OA| × |OB|\n= ½ × 2 × 4\n= 4', type:'应用题', diff:'中等'},
+  ],
+  '勾股定理': [
+    {q:'在 Rt△ABC 中，∠C=90°，AB=13，BC=5，求 AC 的长。', a:'由勾股定理：AC² + BC² = AB²\nAC² = AB² - BC²\n= 169 - 25\n= 144\nAC = 12', type:'计算题', diff:'简单'},
+    {q:'已知三角形三边长分别为 7、24、25，判断该三角形是否为直角三角形。', a:'7² + 24² = 49 + 576 = 625\n25² = 625\n∵ 7² + 24² = 25²\n∴ 该三角形是直角三角形\n（勾股定理逆定理）', type:'证明题', diff:'中等'},
+  ],
+  '二次函数': [
+    {q:'求抛物线 y = x² - 4x + 3 的顶点坐标和对称轴。', a:'y = x² - 4x + 3\n= (x² - 4x + 4) - 4 + 3\n= (x-2)² - 1\n顶点坐标：(2, -1)\n对称轴：x = 2', type:'计算题', diff:'中等'},
+    {q:'抛物线 y = -x² + 2x + 3 与 x 轴的交点坐标。', a:'令 y = 0：-x² + 2x + 3 = 0\nx² - 2x - 3 = 0\n(x-3)(x+1) = 0\nx = 3 或 x = -1\n交点：(3, 0) 和 (-1, 0)', type:'计算题', diff:'中等'},
+  ],
+  '圆': [
+    {q:'圆的半径为 6，求该圆的面积和周长。（π取3.14）', a:'面积 S = πr² = 3.14 × 36 = 113.04\n周长 C = 2πr = 2 × 3.14 × 6 = 37.68', type:'计算题', diff:'简单'},
+    {q:'圆心角为 120°，半径为 9 的扇形面积是多少？（结果保留π）', a:'S = nπr²/360\n= 120 × π × 81 / 360\n= 27π', type:'计算题', diff:'中等'},
+  ],
+  '四边形': [
+    {q:'平行四边形 ABCD 中，∠A = 55°，求其余三个角的度数。', a:'平行四边形对角相等，邻角互补\n∠C = ∠A = 55°\n∠B = ∠D = 180° - 55° = 125°', type:'计算题', diff:'简单'},
+    {q:'菱形的对角线长分别为 10 和 24，求菱形的面积和边长。', a:'面积 S = ½ × d₁ × d₂ = ½ × 10 × 24 = 120\n菱形对角线互相垂直平分\n边长 = √[(10/2)² + (24/2)²]\n= √(25 + 144)\n= √169 = 13', type:'计算题', diff:'中等'},
+  ],
+  '全等三角形': [
+    {q:'在 △ABC 和 △DEF 中，AB=DE，∠B=∠E，再添加一个什么条件就能判定 △ABC≅△DEF？（给出两种方案）', a:'方案1：添加 BC=EF（SAS）\n方案2：添加 ∠A=∠D（ASA）\n注意：添加 AC=DF 不能直接判定（SSA不成立）', type:'证明题', diff:'中等'},
+  ],
+  '相似三角形': [
+    {q:'△ABC∽△DEF，相似比为 2:3，若 AB=8，求 DE 的长。', a:'相似比 = AB/DE = 2/3\n8/DE = 2/3\nDE = 8 × 3/2 = 12', type:'计算题', diff:'简单'},
+    {q:'△ABC∽△A\'B\'C\'，面积比为 4:9，求相似比和周长比。', a:'面积比 = 相似比的平方\n相似比 = √(4/9) = 2/3\n周长比 = 相似比 = 2:3', type:'计算题', diff:'中等'},
+  ],
+};
+
+let extendBatchOffset = 0;
+
+function showExtendBank(questionId) {
+  const q = questionId ? questions.find(q => q.id === questionId) : null;
+  const chapter = q ? q.chapter : '有理数';
+  extendBatchOffset = 0;
+  renderExtendContent(chapter, questionId);
+  document.getElementById('extendModal').classList.add('show');
+}
+
+function renderExtendContent(chapter, questionId) {
+  const bank = EXTEND_BANK[chapter] || [];
+  const type = questionId ? (questions.find(q => q.id === questionId)?.type || '') : '';
+  let items = bank;
+  if (type) {
+    // Prefer same type, but show all if not enough
+    const sameType = bank.filter(b => b.type === type);
+    const otherType = bank.filter(b => b.type !== type);
+    items = [...sameType, ...otherType];
+  }
+
+  // Paginate: show 3 at a time
+  const perPage = 3;
+  const shown = items.slice(extendBatchOffset, extendBatchOffset + perPage);
+  const hasMore = extendBatchOffset + perPage < items.length;
+  const totalCount = items.length;
+
+  document.getElementById('extendModalTitle').textContent = `📚 同类题练习 · ${chapter}`;
+
+  if (items.length === 0) {
+    document.getElementById('extendContent').innerHTML = `
+      <div class="empty-state" style="padding:32px 20px">
+        <div class="empty-icon">📭</div>
+        <div class="empty-text">暂无该章节的拓展题</div>
+        <div class="empty-sub">更多题目持续更新中</div>
+      </div>`;
+    return;
+  }
+
+  let html = `<div style="font-size:12px;color:var(--gray-500);margin-bottom:12px">共 ${totalCount} 道同类题，当前显示第 ${extendBatchOffset+1}-${Math.min(extendBatchOffset+perPage, totalCount)} 题</div>`;
+
+  shown.forEach((item, idx) => {
+    const globalIdx = extendBatchOffset + idx;
+    html += `
+    <div class="extend-item">
+      <div class="extend-item-q">【${item.type}·${item.diff}】${escHtml(item.q)}</div>
+      <button class="extend-item-toggle" onclick="this.nextElementSibling.classList.toggle('show');this.textContent=this.nextElementSibling.classList.contains('show')?'▼ 隐藏答案':'▶ 查看答案'">▶ 查看答案</button>
+      <div class="extend-item-a">${escHtml(item.a)}</div>
+      <button class="extend-add-btn" onclick="addExtendToWrongbook('${chapter.replace(/'/g,"\\'")}',${globalIdx})">＋ 加入错题本</button>
+    </div>`;
+  });
+
+  html += `<div style="display:flex;gap:8px;margin-top:12px">`;
+  if (extendBatchOffset > 0) {
+    html += `<button class="btn-secondary" style="flex:1" onclick="extendBatchOffset=Math.max(0,extendBatchOffset-3);renderExtendContent('${chapter.replace(/'/g,"\\'")}',${questionId||'null'})">◀ 上一批</button>`;
+  }
+  if (hasMore) {
+    html += `<button class="btn-primary" style="flex:1" onclick="extendBatchOffset+=3;renderExtendContent('${chapter.replace(/'/g,"\\'")}',${questionId||'null'})">换一批 ▶</button>`;
+  }
+  html += `</div>`;
+
+  html += `<button class="btn-secondary" style="margin-top:12px" onclick="closeExtendModal()">关闭</button>`;
+
+  document.getElementById('extendContent').innerHTML = html;
+}
+
+function addExtendToWrongbook(chapter, idx) {
+  const bank = EXTEND_BANK[chapter] || [];
+  const type = bank[0]?.type || '';
+  let items = bank;
+  // Re-sort same as render
+  const item = items[idx];
+  if (!item) { showToast('题目不存在'); return; }
+
+  const maxId = questions.length > 0 ? Math.max(...questions.map(q => q.id)) : 0;
+  questions.push({
+    id: maxId + 1,
+    question: item.q,
+    wrongAnswer: '',
+    correctAnswer: item.a,
+    chapter: chapter,
+    type: item.type || '计算题',
+    difficulty: item.diff || '中等',
+    reason: '',
+    source: '同类题拓展',
+    status: 'pending',
+    date: new Date().toISOString().split('T')[0],
+    reviewCount: 0,
+    reviewStage: 0,
+    nextReview: getNextReviewDate(0),
+    lastReviewDate: null
+  });
+  saveData(questions);
+  refreshAll();
+  showToast('已加入错题本');
+}
+
+function closeExtendModal() {
+  document.getElementById('extendModal').classList.remove('show');
+}
+</script>
+</body>
+</html>
